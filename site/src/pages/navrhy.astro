@@ -1,0 +1,50 @@
+---
+// Overview of the design variants, for presenting to the clinic. Standalone
+// on purpose (no theme), so it looks the same whichever build serves it.
+import registry from "../themes/registry.json";
+const built = new Set(Object.keys(import.meta.glob("../themes/*/Home.astro")).map((k) => k.split("/")[2]));
+const tiers = registry.tiers.map((t) => ({ ...t, variants: registry.variants.filter((v) => v.tier === t.tier && built.has(v.id)) }))
+  .filter((t) => t.variants.length);
+---
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Návrhy designu | Mediray</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#0b2a45;background:#f4f7fa}
+    main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem}
+    h1{font-weight:500;font-size:2rem;margin:0 0 .5rem}
+    .intro{color:#5a6b7d;max-width:40rem}
+    section{margin-top:2.5rem}
+    h2{font-size:1.1rem;font-weight:600;margin:0}
+    h2 span{display:inline-block;min-width:1.6rem;height:1.6rem;line-height:1.6rem;text-align:center;border-radius:50%;background:#0b2a45;color:#fff;font-size:.85rem;margin-right:.5rem}
+    .tier-about{color:#5a6b7d;margin:.25rem 0 1rem}
+    .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+    a.card{display:block;background:#fff;border:1px solid #dfe6ec;border-radius:12px;padding:1.25rem;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+    a.card:hover{border-color:#0094ca;box-shadow:0 6px 20px rgb(11 42 69/.08)}
+    a.card b{display:block;font-size:1.15rem;font-weight:600;margin-bottom:.35rem}
+    a.card p{margin:0;color:#5a6b7d;font-size:.95rem}
+    a.card small{display:block;margin-top:.75rem;color:#00719b}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Návrhy designu</h1>
+    <p class="intro">Všechny návrhy vycházejí ze stejného obsahu. Na každé stránce je vlevo dole přepínač, kterým se dostanete na stejnou stránku v jiném návrhu.</p>
+    {tiers.map((t) => (
+      <section>
+        <h2><span>{t.tier}</span>{t.name}</h2>
+        <p class="tier-about">{t.about}</p>
+        <div class="grid">
+          {t.variants.map((v) => (
+            <a class="card" href={v.base}><b>{v.name}</b><p>{v.about}</p><small>Otevřít →</small></a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "tiers": [
+    { "tier": 0, "name": "Základ", "about": "Jednoduchý facelift původního webu – stejný obsah i rozvržení." },
+    { "tier": 1, "name": "Doladění", "about": "Stejné rozvržení a obsah, jiná typografie, barvy a detaily." },
+    { "tier": 2, "name": "Nové rozvržení", "about": "Stejný obsah, nově uspořádané stránky a kompozice." },
+    { "tier": 3, "name": "Nový koncept", "about": "Volný návrh; obsah je kvůli designu místy přeuspořádán nebo upraven." }
+  ],
+  "variants": [
+    { "id": "base", "tier": 0, "name": "Základ", "base": "/", "about": "Námořnická modrá, firemní modrá a zelená, písmo Jost, motiv rohových závorek z loga." },
+    { "id": "klasik", "tier": 1, "name": "Klasik", "base": "/navrh/klasik/", "about": "" },
+    { "id": "vzdusny", "tier": 1, "name": "Vzdušný", "base": "/navrh/vzdusny/", "about": "" },
+    { "id": "magazin", "tier": 2, "name": "Magazín", "base": "/navrh/magazin/", "about": "" },
+    { "id": "mozaika", "tier": 2, "name": "Mozaika", "base": "/navrh/mozaika/", "about": "" },
+    { "id": "pruvodce", "tier": 3, "name": "Průvodce", "base": "/navrh/pruvodce/", "about": "" }
+  ]
+}

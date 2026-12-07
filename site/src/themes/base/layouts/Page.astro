@@ -1,6 +1,7 @@
 ---
 import Base from "./Base.astro";
 import BookingCard from "../components/BookingCard.astro";
+import { u } from "../../../lib/site";
 
 interface Crumb { href: string; label: string }
 interface Props { title: string; lead?: string; crumbs?: Crumb[]; aside?: boolean; description?: string }
@@ -11,8 +12,8 @@ const { title, lead, crumbs = [], aside = true, description } = Astro.props;
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Drobečková navigace">
         <ol>
-          <li><a href="/">Úvod</a></li>
-          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          <li><a href={u("/")}>Úvod</a></li>
+          {crumbs.map((c) => <li><a href={u(c.href)}>{c.label}</a></li>)}
           <li aria-current="page">{title}</li>
         </ol>
       </nav>

@@ -1,18 +1,4 @@
 ---
-import { getEntry, render } from "astro:content";
-import Page from "../../layouts/Page.astro";
-import Team from "../../components/Team.astro";
-
-const entry = await getEntry("pages", "o-nas");
-if (!entry) throw new Error("missing content: pages/o-nas.md");
-const { Content } = await render(entry);
+import About from "@theme/About.astro";
 ---
-<Page title={entry.data.title} lead={entry.data.lead}>
-  <div class="prose"><Content /></div>
-  <section style="margin-top:3rem">
-    <h2>Náš tým</h2>
-    <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
-    <h3>Lékaři</h3>
-    <Team staff />
-  </section>
-</Page>
+<About />

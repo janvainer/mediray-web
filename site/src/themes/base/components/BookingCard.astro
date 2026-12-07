@@ -1,14 +1,14 @@
 ---
-import clinic from "../data/clinic.json";
+import clinic from "../../../data/clinic.json";
 import HoursMini from "./HoursMini.astro";
-import { tel } from "../lib/site";
+import { u, tel } from "../../../lib/site";
 ---
 <div class="card card-navy">
   <h3>Objednání</h3>
   {clinic.bookingPhones.map((p) => p.numbers.map((n) => (
     <a class="phone" href={tel(n)}><small>{p.label}</small><span>{n}</span></a>
   )))}
-  <a class="btn btn-cta" href="/kontakt">Objednat zde</a>
+  <a class="btn btn-cta" href={u("/kontakt")}>Objednat zde</a>
 </div>
 <div class="card">
   <h3>Provozní doba</h3>

@@ -1,18 +1,9 @@
 ---
-import { getCollection, render } from "astro:content";
-import Page from "../../layouts/Page.astro";
+import NewsArticle from "@theme/NewsArticle.astro";
+import { getNews } from "../../lib/content";
 
 export async function getStaticPaths() {
-  const news = await getCollection("news", (n) => !n.data.draft);
-  return news.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return (await getNews()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
-const { entry } = Astro.props;
-const { Content } = await render(entry);
 ---
-<Page title={entry.data.title} crumbs={[{ href: "/aktualne", label: "Aktuálně" }]}>
-  <article class="prose">
-    {entry.data.image && <img class="article-image" src={entry.data.image} alt="" />}
-    <Content />
-  </article>
-  <a class="back-link" href="/aktualne">← Aktuálně</a>
-</Page>
+<NewsArticle entry={Astro.props.entry} />

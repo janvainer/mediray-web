@@ -1,14 +1,14 @@
 ---
 import logoWhite from "../assets/logo-white.svg";
 import HoursMini from "./HoursMini.astro";
-import clinic from "../data/clinic.json";
-import { nav, tel } from "../lib/site";
+import clinic from "../../../data/clinic.json";
+import { u, nav, tel } from "../../../lib/site";
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap">
     <section>
-      <a class="logo" href="/"><img src={logoWhite.src} alt="mediray" width="240" height="113" /></a>
+      <a class="logo" href={u("/")}><img src={logoWhite.src} alt="mediray" width="240" height="113" /></a>
       <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
       <p><a href={clinic.mapUrl}>zobrazit na Google maps</a></p>
     </section>
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <div class="wrap">
       <span>© {year} {clinic.name}</span>
-      <span>{nav.map((n, i) => <>{i > 0 && " · "}<a href={n.href}>{n.label}</a></>)}</span>
+      <span>{nav.map((n, i) => <>{i > 0 && " · "}<a href={u(n.href)}>{n.label}</a></>)}</span>
     </div>
   </div>
 </footer>

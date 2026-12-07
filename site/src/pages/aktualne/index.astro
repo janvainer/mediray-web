@@ -1,21 +1,4 @@
 ---
-import { getCollection } from "astro:content";
-import Page from "../../layouts/Page.astro";
-
-const news = (await getCollection("news", (n) => !n.data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-// Card text: the summary if set, else the article's first paragraph.
-const excerpt = (n: (typeof news)[number]) =>
-  n.data.summary ?? (n.body ?? "").split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith("!["))?.replace(/[*_\[\]]|\(http[^)]*\)/g, "") ?? "";
+import NewsList from "@theme/NewsList.astro";
 ---
-<Page title="Aktuálně" aside={false}>
-  <div class="news-grid">
-    {news.map((n) => (
-      <a class="news-card" href={`/aktualne/${n.id}`}>
-        <h3>{n.data.title}</h3>
-        <p>{excerpt(n)}</p>
-        <span class="more">Číst dále …</span>
-      </a>
-    ))}
-  </div>
-</Page>
+<NewsList />
