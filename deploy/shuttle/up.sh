@@ -2,8 +2,9 @@
 # Builds and (re)starts one environment of the site on the shuttle, without
 # Docker or root: user-owned Postgres + API process + Caddy, all via Nix.
 #   deploy/shuttle/up.sh <name> <port>     e.g.  up.sh main 7810
-# The environment is then at http://127.0.0.1:<port>; expose it with
-# `tailscale serve`. State lives in ~/.local/share/mediray/<name>.
+#   BIND=$(tailscale ip -4) deploy/shuttle/up.sh main 7810   # reachable on the tailnet
+# Who on the tailnet may open it is set in the homelab Tailscale policy
+# (group:mediray, tcp:7810). State lives in ~/.local/share/mediray/<name>.
 set -euo pipefail
 NAME=${1:?name}; PORT=${2:?port}; API_PORT=$((PORT + 1000))
 # Bind address: 127.0.0.1 by default; BIND=$(tailscale ip -4) to reach it over the tailnet.
