@@ -1,0 +1,11 @@
+---
+import { getEntry, render } from "astro:content";
+import Page from "../layouts/Page.astro";
+
+const entry = await getEntry("pages", "dotaznik");
+if (!entry) throw new Error("missing content: pages/dotaznik.md");
+const { Content } = await render(entry);
+---
+<Page title={entry.data.title}>
+  <Content />
+</Page>

@@ -1,0 +1,55 @@
+---
+import "../styles/base.css";
+import OpeningHours from "../components/OpeningHours.astro";
+import clinic from "../data/clinic.json";
+
+interface Props { title?: string; description?: string }
+const { title, description = "Mamocentrum, ultrazvuk a rentgen v Plzni. Akreditované pracoviště screeningu rakoviny prsu." } = Astro.props;
+const fullTitle = title ? `${title} | Mediray` : "Mediray";
+const nav = [
+  { href: "/", label: "Úvod" },
+  { href: "/aktualne", label: "Aktuálně" },
+  { href: "/o-nas", label: "O nás" },
+  { href: "/galerie", label: "Galerie" },
+  { href: "/kontakt", label: "Kontakt" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+// Preview deployments are marked and kept out of search engines.
+const env = import.meta.env.PUBLIC_APP_ENV ?? "dev";
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {env !== "prod" && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    {env !== "prod" && <div class="env-banner">Testovací verze ({env}) – nejde o ostrý web</div>}
+    <header class="site-header">
+      <a class="logo" href="/">Mediray</a>
+      <nav aria-label="Hlavní navigace">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="cta" href="/objednat">Objednat se</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <OpeningHours />
+      <section>
+        <h2>{clinic.name}</h2>
+        <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
+        <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
+        {clinic.bookingPhones.map((p) => <p>Tel.: {p.numbers.join(", ")} – {p.label}</p>)}
+      </section>
+    </footer>
+  </body>
+</html>

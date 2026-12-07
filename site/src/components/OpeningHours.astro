@@ -1,0 +1,10 @@
+---
+import clinic from "../data/clinic.json";
+---
+<section class="hours" aria-labelledby="hours-title">
+  <h2 id="hours-title">Provozní doba</h2>
+  <dl>
+    {clinic.hours.map((h) => (<><dt>{h.day}</dt><dd>{h.from}–{h.to}</dd></>))}
+  </dl>
+  {clinic.hoursNotes.map((n) => <p class="note">{n}</p>)}
+</section>

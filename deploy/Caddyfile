@@ -1,0 +1,39 @@
+# One Caddyfile for every environment; differences come from env vars:
+#   LISTEN       site address, e.g. "mediray.cz" or "http://:7810"
+#   BIND         interface(s) to listen on (default: all)
+#   SITE_ROOT    built static site (site/dist)
+#   API_UPSTREAM booking API address, e.g. "127.0.0.1:8787" or "api:8787"
+{
+	admin off
+	{$CADDY_GLOBAL_OPTIONS}
+}
+
+{$LISTEN} {
+	bind {$BIND:0.0.0.0 [::]}
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM}
+	}
+
+	handle {
+		root * {$SITE_ROOT}
+		try_files {path} {path}/index.html {path}.html
+		file_server
+	}
+
+	handle_errors 404 {
+		root * {$SITE_ROOT}
+		rewrite * /404.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}

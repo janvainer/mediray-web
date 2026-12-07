@@ -1,0 +1,17 @@
+---
+import Page from "../layouts/Page.astro";
+import clinic from "../data/clinic.json";
+---
+<Page title="Kontakt">
+  <h2>{clinic.name}</h2>
+  <p>
+    {clinic.address.street}<br />
+    {clinic.address.city}<br />
+    Fax: {clinic.fax}<br />
+    Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />
+    GPS: {clinic.gps.lat}, {clinic.gps.lng} – <a href={clinic.mapUrl}>zobrazit na Google maps</a>
+  </p>
+  <h3>Objednání:</h3>
+  <p>{clinic.bookingPhones.map((p) => <>Tel.: {p.numbers.join(", ")} – {p.label}<br /></>)}</p>
+  <p><a class="cta" href="/objednat">Objednat se online</a></p>
+</Page>

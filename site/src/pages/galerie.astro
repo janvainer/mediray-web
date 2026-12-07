@@ -1,0 +1,11 @@
+---
+import Page from "../layouts/Page.astro";
+import clinic from "../data/clinic.json";
+---
+<Page title="Galerie">
+  <ul class="gallery">
+    {clinic.gallery.map((src) => (
+      <li><a href={src}><img src={src} alt="" loading="lazy" width="224" height="208" /></a></li>
+    ))}
+  </ul>
+</Page>

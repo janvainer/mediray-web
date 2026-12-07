@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from "astro:content";
+import Page from "../../layouts/Page.astro";
+
+export function getStaticPaths() {
+  return ["mamocentrum", "ultrazvuk", "rentgen"].map((slug) => ({ params: { slug } }));
+}
+const entry = await getEntry("pages", Astro.params.slug);
+if (!entry) throw new Error(`missing content: pages/${Astro.params.slug}.md`);
+const { Content } = await render(entry);
+---
+<Page title={entry.data.title} lead={entry.data.lead}>
+  <Content />
+</Page>

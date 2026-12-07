@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import Page from "../../layouts/Page.astro";
+
+const news = (await getCollection("news", (n) => !n.data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// Listing shows the summary if set, else the first paragraph of the article.
+const excerpt = (n: (typeof news)[number]) =>
+  n.data.summary ?? (n.body ?? "").split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith("!["))?.replace(/[*_\[\]]|\(http[^)]*\)/g, "") ?? "";
+---
+<Page title="Aktuálně">
+  {news.map((n) => (
+    <section class="news-item">
+      <h2><a href={`/aktualne/${n.id}`}>{n.data.title}</a></h2>
+      <p>{excerpt(n)}</p>
+      <a href={`/aktualne/${n.id}`}>Číst dále …</a>
+    </section>
+  ))}
+</Page>

@@ -1,0 +1,11 @@
+{
+  "name": "mediray-web",
+  "private": true,
+  "workspaces": ["site", "api"],
+  "scripts": {
+    "dev:site": "npm run dev -w site",
+    "dev:api": "npm run dev -w api",
+    "build": "npm run build -w site && npm run build -w api",
+    "test": "npm test -w api"
+  }
+}
