@@ -5,16 +5,20 @@ const { staff = false } = Astro.props;
 <ul class="team">
   {clinic.doctors.map((d) => (
     <li>
-      <img src={d.photo} alt={d.name} width="178" height="178" loading="lazy" />
+      <div class="photo"><img src={d.photo} alt={d.name} width="178" height="178" loading="lazy" /></div>
       <strong>{d.name}</strong>
       {d.role && <span>{d.role}</span>}
     </li>
   ))}
 </ul>
-{staff && clinic.staffGroups.map((g) => (
-  <div class="staff-group">
-    {g.photo && <img src={g.photo} alt={g.title} loading="lazy" />}
-    <h4>{g.title}</h4>
-    <ul>{g.people.map((p) => <li>{p}</li>)}</ul>
+{staff && (
+  <div class="staff">
+    {clinic.staffGroups.map((g) => g.photo && <img src={g.photo} alt={g.title} loading="lazy" />)}
+    {clinic.staffGroups.map((g) => (
+      <div>
+        <h4>{g.title}</h4>
+        <ul>{g.people.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    ))}
   </div>
-))}
+)}

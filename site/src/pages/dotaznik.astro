@@ -6,6 +6,6 @@ const entry = await getEntry("pages", "dotaznik");
 if (!entry) throw new Error("missing content: pages/dotaznik.md");
 const { Content } = await render(entry);
 ---
-<Page title={entry.data.title}>
-  <Content />
+<Page title={entry.data.title} crumbs={[{ href: "/o-nas/mamocentrum", label: "Mamocentrum" }]}>
+  <div class="prose"><Content /></div>
 </Page>

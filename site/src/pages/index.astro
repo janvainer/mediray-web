@@ -2,7 +2,10 @@
 import { getCollection, getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Team from "../components/Team.astro";
+import OpeningHours from "../components/OpeningHours.astro";
+import Icon from "../components/Icon.astro";
 import clinic from "../data/clinic.json";
+import { tel, primaryPhone, formatDate } from "../lib/site";
 
 const intro = await getEntry("pages", "uvod");
 if (!intro) throw new Error("missing content: pages/uvod.md");
@@ -10,34 +13,88 @@ const { Content } = await render(intro);
 const latest = (await getCollection("news", (n) => !n.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
+const excerpt = (body = "") =>
+  body.split(/\n\s*\n/).find((p) => p.trim() && !p.startsWith("!["))?.replace(/[*_\[\]]|\(http[^)]*\)/g, "") ?? "";
+const [titleBrand, titleRest] = intro.data.title.split(" – ");
 ---
 <Base>
-  <section class="services">
-    {clinic.services.map((s) => (
-      <a class="service" href={s.href}>
-        <img src={s.icon} alt="" width="60" height="75" />
-        <h2>{s.title}{s.subtitle && <small>{s.subtitle}</small>}</h2>
-        <p>{s.text}</p>
-      </a>
-    ))}
-  </section>
-  <p><a class="cta" href="/objednat">Objednat zde</a></p>
-
-  <section class="intro">
-    <h1>{intro.data.title}</h1>
-    <Content />
-  </section>
-
-  <section>
-    <h2>Aktuálně</h2>
-    <ul class="news-list">
-      {latest.map((n) => <li><a href={`/aktualne/${n.id}`}>{n.data.title}</a></li>)}
-    </ul>
+  <section class="hero">
+    <div class="hero-bg"><img src="/images/pozadi.jpg" alt="" width="1680" height="867" fetchpriority="high" /></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="badge">Akreditované mamocentrum</span>
+        <h1><strong>{titleBrand}</strong>{titleRest}</h1>
+        <p class="lead">{clinic.heroLead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-cta" href="/objednat"><Icon name="calendar" />Objednat se</a>
+          <a class="btn btn-ghost" href={tel(primaryPhone)}><Icon name="phone" />{primaryPhone}</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Náš lékařský tým se vám bude plně věnovat</h2>
-    <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
-    <Team />
+  <div class="wrap">
+    <div class="services">
+      {clinic.services.map((s) => (
+        <a class="service" href={s.href}>
+          <div class="service-top">
+            <span class="service-icon"><img src={s.icon} alt="" /></span>
+            <h2>{s.title}{s.subtitle && <small>{s.subtitle}</small>}</h2>
+          </div>
+          <p>{s.text}</p>
+          <span class="more">Více</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <OpeningHours />
+
+  <section class="section">
+    <div class="wrap about">
+      <div class="about-text">
+        <span class="eyebrow">O nás</span>
+        <div class="brackets"><Content /></div>
+        <div class="stats">
+          {clinic.highlights.map((h) => <div class="stat"><b>{h.value}</b><span>{h.label}</span></div>)}
+        </div>
+      </div>
+      <div class="mosaic">
+        <img src="/images/galerie-10.jpg" alt="Ultrazvukové pracoviště" loading="lazy" />
+        <img src="/images/galerie-01.jpg" alt="Čekárna" loading="lazy" />
+        <img src="/images/galerie-05.jpg" alt="Rentgenové pracoviště" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lékařský tým</span>
+        <h2>Náš lékařský tým se vám bude plně věnovat</h2>
+        <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
+      </div>
+      <Team />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Aktuálně</span>
+        <h2>Novinky z našeho pracoviště</h2>
+      </div>
+      <div class="news-grid">
+        {latest.map((n) => (
+          <a class="news-card" href={`/aktualne/${n.id}`}>
+            <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time>
+            <h3>{n.data.title}</h3>
+            <p>{n.data.summary ?? excerpt(n.body)}</p>
+            <span class="more">Číst dále →</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="/aktualne">Všechny aktuality</a></p>
+    </div>
   </section>
 </Base>

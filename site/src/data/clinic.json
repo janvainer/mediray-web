@@ -1,49 +1,168 @@
 {
   "name": "Mediray s.r.o.",
-  "tagline": "Mediray – mamocentrum, ultrazvuk, skiagrafie Plzeň",
-  "address": { "street": "Denisovo nábřeží 1000/4", "city": "301 00, Plzeň", "note": "1. patro polikliniky Euroclinicum a.s." },
-  "gps": { "lat": 49.745272, "lng": 13.383021 },
+  "heroLead": "Akreditované pracoviště screeningu rakoviny prsu. Plně digitalizované, v 1. patře polikliniky Euroclinicum v Plzni.",
+  "highlights": [
+    {
+      "value": "od 1996",
+      "label": "péče v oboru radiodiagnostiky a sonografie"
+    },
+    {
+      "value": "od 2002",
+      "label": "akreditace MZ ČR ke screeningu rakoviny prsu"
+    },
+    {
+      "value": "2. atestace",
+      "label": "u všech našich lékařů"
+    }
+  ],
+  "address": {
+    "street": "Denisovo nábřeží 1000/4",
+    "city": "301 00, Plzeň",
+    "note": "1. patro polikliniky Euroclinicum a.s."
+  },
+  "gps": {
+    "lat": 49.745272,
+    "lng": 13.383021
+  },
   "mapUrl": "https://www.google.cz/maps/place/Denisovo+n%C3%A1b%C5%99.+1000%2F4,+301+00+Plze%C5%88-Plze%C5%88+3/@49.7450877,13.3830692,15z/data=!4m2!3m1!1s0x470af1e681b276c9:0xef9b8b62fb203271",
   "email": "info@mediray.cz",
   "fax": "377 220 462",
   "bookingPhones": [
-    { "label": "vyšetření prsu (MG, USG)", "numbers": ["378 218 469"] },
-    { "label": "ostatní", "numbers": ["377 220 462", "378 218 278"] }
+    {
+      "label": "vyšetření prsu (MG, USG)",
+      "numbers": [
+        "378 218 469"
+      ]
+    },
+    {
+      "label": "ostatní",
+      "numbers": [
+        "377 220 462",
+        "378 218 278"
+      ]
+    }
   ],
   "hours": [
-    { "day": "Pondělí", "from": "7:15", "to": "15:30" },
-    { "day": "Úterý", "from": "7:15", "to": "15:30" },
-    { "day": "Středa", "from": "7:15", "to": "15:30" },
-    { "day": "Čtvrtek", "from": "7:15", "to": "15:30" },
-    { "day": "Pátek", "from": "7:15", "to": "14:00" }
+    {
+      "day": "Pondělí",
+      "from": "7:15",
+      "to": "15:30"
+    },
+    {
+      "day": "Úterý",
+      "from": "7:15",
+      "to": "15:30"
+    },
+    {
+      "day": "Středa",
+      "from": "7:15",
+      "to": "15:30"
+    },
+    {
+      "day": "Čtvrtek",
+      "from": "7:15",
+      "to": "15:30"
+    },
+    {
+      "day": "Pátek",
+      "from": "7:15",
+      "to": "14:00"
+    }
   ],
   "hoursNotes": [
     "Dle potřeby mamocentra variabilní provoz do 16:30 (zpravidla pondělí–úterý).",
     "Pro klienty chirurgie, ortopedie a zubní RTG pondělí–čtvrtek 7:15–15:30, pátek 7:15–14:00, sobota–neděle 7:15–18:30."
   ],
-  "insurers": ["VZP-111", "VoZP-201", "ČPZP- 205", "OZP- 207", "ZPMV-211"],
+  "insurers": [
+    "VZP-111",
+    "VoZP-201",
+    "ČPZP- 205",
+    "OZP- 207",
+    "ZPMV-211"
+  ],
   "doctors": [
-    { "name": "MUDr. Ivana Chocová", "role": "vedení firmy", "photo": "/images/ivana-chocova.jpg" },
-    { "name": "MUDr. Jan Chalupa", "role": "", "photo": "/images/jan-chalupa.jpg" },
-    { "name": "MUDr. Petr Choc", "role": "vedoucí lékař", "photo": "/images/petr-choc.jpg" },
-    { "name": "MUDr. Jana Bošková", "role": "", "photo": "/images/jana-bozkova.jpg" },
-    { "name": "MUDr. Ludmila Vainerová", "role": "", "photo": "/images/ludmila-vainerova.jpg" }
+    {
+      "name": "MUDr. Ivana Chocová",
+      "role": "vedení firmy",
+      "photo": "/images/ivana-chocova.jpg"
+    },
+    {
+      "name": "MUDr. Jan Chalupa",
+      "role": "",
+      "photo": "/images/jan-chalupa.jpg"
+    },
+    {
+      "name": "MUDr. Petr Choc",
+      "role": "vedoucí lékař",
+      "photo": "/images/petr-choc.jpg"
+    },
+    {
+      "name": "MUDr. Jana Bošková",
+      "role": "",
+      "photo": "/images/jana-bozkova.jpg"
+    },
+    {
+      "name": "MUDr. Ludmila Vainerová",
+      "role": "",
+      "photo": "/images/ludmila-vainerova.jpg"
+    }
   ],
   "staffGroups": [
-    { "title": "RTG asistentky", "photo": "/images/tym-asistentky.jpg", "people": ["Čechová Jana", "Walterová Šárka", "Pechová Monika", "Barcalová Olina", "Martínková Eva", "Vimrová Lenka"] },
-    { "title": "Administrativní pracovnice", "people": ["Görnerová Hana", "Khadangová Dana"] }
+    {
+      "title": "RTG asistentky",
+      "photo": "/images/tym-asistentky.jpg",
+      "people": [
+        "Čechová Jana",
+        "Walterová Šárka",
+        "Pechová Monika",
+        "Barcalová Olina",
+        "Martínková Eva",
+        "Vimrová Lenka"
+      ]
+    },
+    {
+      "title": "Administrativní pracovnice",
+      "people": [
+        "Görnerová Hana",
+        "Khadangová Dana"
+      ]
+    }
   ],
   "services": [
-    { "title": "Mamocentrum", "subtitle": "mamografický screening", "href": "/o-nas/mamocentrum", "icon": "/images/ico1.png",
-      "text": "Naše centrum je vybaveno nejmodernějšími přístroji s digitální technologií zabezpečujícími špičkovou kvalitu zobrazení a sníženou radiační zátěž." },
-    { "title": "Ultrazvuk", "subtitle": "ultrazvukové vyšetření", "href": "/o-nas/ultrazvuk", "icon": "/images/ico2.png",
-      "text": "Na moderních přístrojích firem Toshiba a Siemens provádíme celou řadu ultrazvukových vyšetření." },
-    { "title": "RTG / zubní RTG", "subtitle": "", "href": "/o-nas/rentgen", "icon": "/images/ico3.png",
-      "text": "Pro potřeby specialistů a praktických lékařů z budovy polikliniky i mimo ni provádíme skiagrafická vyšetření a OPG zubů na přístrojích s přímou digitalizací se zajištěním minimální dávky záření." }
+    {
+      "title": "Mamocentrum",
+      "subtitle": "mamografický screening",
+      "href": "/o-nas/mamocentrum",
+      "icon": "/images/ico1.png",
+      "text": "Naše centrum je vybaveno nejmodernějšími přístroji s digitální technologií zabezpečujícími špičkovou kvalitu zobrazení a sníženou radiační zátěž."
+    },
+    {
+      "title": "Ultrazvuk",
+      "subtitle": "ultrazvukové vyšetření",
+      "href": "/o-nas/ultrazvuk",
+      "icon": "/images/ico2.png",
+      "text": "Na moderních přístrojích firem Toshiba a Siemens provádíme celou řadu ultrazvukových vyšetření."
+    },
+    {
+      "title": "RTG / zubní RTG",
+      "subtitle": "",
+      "href": "/o-nas/rentgen",
+      "icon": "/images/ico3.png",
+      "text": "Pro potřeby specialistů a praktických lékařů z budovy polikliniky i mimo ni provádíme skiagrafická vyšetření a OPG zubů na přístrojích s přímou digitalizací se zajištěním minimální dávky záření."
+    }
   ],
   "gallery": [
-    "/images/galerie-01.jpg", "/images/galerie-02.jpg", "/images/galerie-03.jpg", "/images/galerie-04.jpg",
-    "/images/galerie-05.jpg", "/images/mamograf-planmed-clarity.jpg", "/images/galerie-07.jpg", "/images/galerie-08.jpg",
-    "/images/galerie-09.jpg", "/images/galerie-10.jpg", "/images/tym-asistentky.jpg"
-  ]
+    "/images/galerie-01.jpg",
+    "/images/galerie-02.jpg",
+    "/images/galerie-03.jpg",
+    "/images/galerie-04.jpg",
+    "/images/galerie-05.jpg",
+    "/images/mamograf-planmed-clarity.jpg",
+    "/images/galerie-07.jpg",
+    "/images/galerie-08.jpg",
+    "/images/galerie-09.jpg",
+    "/images/galerie-10.jpg",
+    "/images/tym-asistentky.jpg"
+  ],
+  "tagline": "Mediray – mamocentrum, ultrazvuk, skiagrafie Plzeň"
 }

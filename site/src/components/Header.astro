@@ -1,0 +1,66 @@
+---
+import logo from "../assets/logo.svg";
+import Icon from "./Icon.astro";
+import clinic from "../data/clinic.json";
+import { nav, tel, primaryPhone } from "../lib/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const current = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+const aria = (href: string) => (current(href) ? "page" : undefined);
+---
+<div class="topbar">
+  <div class="wrap">
+    <span class="addr">{clinic.address.street}, Plzeň · {clinic.address.note}</span>
+    {clinic.bookingPhones.flatMap((p) => p.numbers).slice(0, 2).map((n) => (
+      <a href={tel(n)}><Icon name="phone" />{n}</a>
+    ))}
+    <a href={`mailto:${clinic.email}`}><Icon name="mail" />{clinic.email}</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Mediray – úvodní stránka"><img src={logo.src} alt="mediray" width="240" height="113" /></a>
+
+    <nav class="main-nav" aria-label="Hlavní navigace">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>{item.label}</a>
+            {item.children && (
+              <ul class="sub">
+                {item.children.map((c) => <li><a href={c.href} aria-current={aria(c.href)}>{c.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-cta header-cta" href="/objednat">Objednat se</a>
+
+    <div class="mobile-actions">
+      <a class="icon-btn call" href={tel(primaryPhone)}><Icon name="phone" label={`Zavolat ${primaryPhone}`} /></a>
+      <details class="mobile-menu">
+        <summary class="icon-btn" aria-label="Menu">
+          <span class="icon-open"><Icon name="menu" /></span>
+          <span class="icon-close"><Icon name="close" /></span>
+        </summary>
+        <nav class="mobile-panel" aria-label="Mobilní navigace">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={aria(item.href)}>{item.label}</a>
+                {item.children && (
+                  <ul class="sub">{item.children.map((c) => <li><a href={c.href} aria-current={aria(c.href)}>{c.label}</a></li>)}</ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn-cta" href="/objednat">Objednat se</a>
+          <p class="phones">
+            {clinic.bookingPhones.map((p) => (<>{p.numbers.map((n, i) => <>{i > 0 && ", "}<a href={tel(n)}>{n}</a></>)} – {p.label}<br /></>))}
+          </p>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

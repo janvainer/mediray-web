@@ -1,17 +1,32 @@
 ---
 import Page from "../layouts/Page.astro";
+import Icon from "../components/Icon.astro";
 import clinic from "../data/clinic.json";
+import { tel } from "../lib/site";
 ---
-<Page title="Kontakt">
-  <h2>{clinic.name}</h2>
-  <p>
-    {clinic.address.street}<br />
-    {clinic.address.city}<br />
-    Fax: {clinic.fax}<br />
-    Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />
-    GPS: {clinic.gps.lat}, {clinic.gps.lng} – <a href={clinic.mapUrl}>zobrazit na Google maps</a>
-  </p>
-  <h3>Objednání:</h3>
-  <p>{clinic.bookingPhones.map((p) => <>Tel.: {p.numbers.join(", ")} – {p.label}<br /></>)}</p>
-  <p><a class="cta" href="/objednat">Objednat se online</a></p>
+<Page title="Kontakt" aside={false}>
+  <div class="contact-grid">
+    <div class="card card-navy">
+      <h3>Objednání</h3>
+      {clinic.bookingPhones.map((p) => p.numbers.map((n) => (
+        <a class="phone" href={tel(n)}><small>{p.label}</small><span>{n}</span></a>
+      )))}
+      <a class="btn btn-cta" href="/objednat">Objednat se</a>
+    </div>
+    <div class="card">
+      <h3>{clinic.name}</h3>
+      <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
+      <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />Fax: {clinic.fax}</p>
+      <p>GPS: {clinic.gps.lat}, {clinic.gps.lng}<br /><a href={clinic.mapUrl}>Zobrazit na Google maps →</a></p>
+    </div>
+    <div class="card">
+      <h3>Provozní doba</h3>
+      <dl class="hours-mini" data-hours>
+        {clinic.hours.map((h, i) => (<><dt data-day={i + 1}>{h.day}</dt><dd data-day={i + 1}>{h.from}–{h.to}</dd></>))}
+      </dl>
+      {clinic.hoursNotes.map((n) => <p class="note" style="margin-top:1rem;color:var(--muted);font-size:.92rem">{n}</p>)}
+    </div>
+  </div>
+  <iframe class="map" style="margin-top:2rem" title="Mapa – Mediray, Denisovo nábřeží 4, Plzeň" loading="lazy"
+    src={`https://www.openstreetmap.org/export/embed.html?bbox=${clinic.gps.lng - 0.006}%2C${clinic.gps.lat - 0.003}%2C${clinic.gps.lng + 0.006}%2C${clinic.gps.lat + 0.003}&layer=mapnik&marker=${clinic.gps.lat}%2C${clinic.gps.lng}`}></iframe>
 </Page>

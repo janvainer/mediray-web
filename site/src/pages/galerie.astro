@@ -2,10 +2,21 @@
 import Page from "../layouts/Page.astro";
 import clinic from "../data/clinic.json";
 ---
-<Page title="Galerie">
+<Page title="Galerie" aside={false}>
   <ul class="gallery">
-    {clinic.gallery.map((src) => (
-      <li><a href={src}><img src={src} alt="" loading="lazy" width="224" height="208" /></a></li>
+    {clinic.gallery.map((src, i) => (
+      <li><button type="button" data-full={src} aria-label={`Zobrazit fotografii ${i + 1}`}><img src={src} alt="" loading="lazy" /></button></li>
     ))}
   </ul>
+  <dialog class="lightbox" id="lightbox">
+    <form method="dialog"><button aria-label="Zavřít">Zavřít ✕</button></form>
+    <img alt="" />
+  </dialog>
+  <script>
+    const dlg = document.getElementById("lightbox") as HTMLDialogElement;
+    const img = dlg.querySelector("img")!;
+    document.querySelectorAll<HTMLButtonElement>("[data-full]").forEach((b) =>
+      b.addEventListener("click", () => { img.src = b.dataset.full!; dlg.showModal(); }));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
 </Page>

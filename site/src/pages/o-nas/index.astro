@@ -8,9 +8,11 @@ if (!entry) throw new Error("missing content: pages/o-nas.md");
 const { Content } = await render(entry);
 ---
 <Page title={entry.data.title} lead={entry.data.lead}>
-  <Content />
-  <h3>Náš tým</h3>
-  <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
-  <h4>Lékaři</h4>
-  <Team staff />
+  <div class="prose"><Content /></div>
+  <section style="margin-top:3rem">
+    <span class="eyebrow">Náš tým</span>
+    <h2>Lékaři</h2>
+    <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
+    <Team staff />
+  </section>
 </Page>

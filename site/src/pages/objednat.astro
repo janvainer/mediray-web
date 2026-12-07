@@ -1,15 +1,15 @@
 ---
 import Page from "../layouts/Page.astro";
 import clinic from "../data/clinic.json";
+import { tel } from "../lib/site";
 ---
-<Page title="Objednat se">
-  <p>Online objednávání připravujeme. Zatím se prosím objednejte telefonicky:</p>
-  <p>{clinic.bookingPhones.map((p) => <>Tel.: {p.numbers.join(", ")} – {p.label}<br /></>)}</p>
-  <p id="api-status" class="note"></p>
-  <script>
-    // Placeholder wiring to prove the site can reach the booking API.
-    fetch("/api/health").then((r) => r.json())
-      .then((h) => { document.getElementById("api-status")!.textContent = `Rezervační systém: ${h.db === "up" ? "připojen" : "nedostupný"}`; })
-      .catch(() => { document.getElementById("api-status")!.textContent = "Rezervační systém: nedostupný"; });
-  </script>
+<Page title="Objednat se" lead="Online objednávání připravujeme. Zatím se prosím objednejte telefonicky." aside={false}>
+  <div class="contact-grid">
+    {clinic.bookingPhones.map((p) => (
+      <div class="card">
+        <h3 style="text-transform:capitalize">{p.label}</h3>
+        {p.numbers.map((n) => <p><a class="btn btn-ghost" href={tel(n)}>{n}</a></p>)}
+      </div>
+    ))}
+  </div>
 </Page>

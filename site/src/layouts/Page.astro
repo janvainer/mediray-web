@@ -1,11 +1,29 @@
 ---
 import Base from "./Base.astro";
-const { title, lead } = Astro.props;
+import BookingCard from "../components/BookingCard.astro";
+
+interface Crumb { href: string; label: string }
+interface Props { title: string; lead?: string; crumbs?: Crumb[]; aside?: boolean; description?: string }
+const { title, lead, crumbs = [], aside = true, description } = Astro.props;
 ---
-<Base title={title}>
-  <article class="page">
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
-  </article>
+<Base title={title} description={description ?? lead}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Drobečková navigace">
+        <ol>
+          <li><a href="/">Úvod</a></li>
+          {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+  </section>
+  <div class="section">
+    <div class:list={["wrap content-grid", { single: !aside }]}>
+      <div><slot /></div>
+      {aside && <aside class="aside" aria-label="Objednání a provozní doba"><BookingCard /></aside>}
+    </div>
+  </div>
 </Base>

@@ -1,55 +1,45 @@
 ---
-import "../styles/base.css";
-import OpeningHours from "../components/OpeningHours.astro";
-import clinic from "../data/clinic.json";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { tel, primaryPhone } from "../lib/site";
 
 interface Props { title?: string; description?: string }
 const { title, description = "Mamocentrum, ultrazvuk a rentgen v Plzni. Akreditované pracoviště screeningu rakoviny prsu." } = Astro.props;
-const fullTitle = title ? `${title} | Mediray` : "Mediray";
-const nav = [
-  { href: "/", label: "Úvod" },
-  { href: "/aktualne", label: "Aktuálně" },
-  { href: "/o-nas", label: "O nás" },
-  { href: "/galerie", label: "Galerie" },
-  { href: "/kontakt", label: "Kontakt" },
-];
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
-// Preview deployments are marked and kept out of search engines.
+const fullTitle = title ? `${title} | Mediray` : "Mediray – mamocentrum, ultrazvuk, skiagrafie Plzeň";
+// Non-production deployments are marked and kept out of search engines.
 const env = import.meta.env.PUBLIC_APP_ENV ?? "dev";
 ---
 <!doctype html>
 <html lang="cs">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b2a45" />
     {env !== "prod" && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="cs_CZ" />
   </head>
   <body>
-    {env !== "prod" && <div class="env-banner">Testovací verze ({env}) – nejde o ostrý web</div>}
-    <header class="site-header">
-      <a class="logo" href="/">Mediray</a>
-      <nav aria-label="Hlavní navigace">
-        <ul>
-          {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a></li>)}
-        </ul>
-      </nav>
-      <a class="cta" href="/objednat">Objednat se</a>
-    </header>
-    <main>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    {env !== "prod" && <div class="env-banner">Testovací verze ({env})</div>}
+    <Header />
+    <main id="obsah">
       <slot />
     </main>
-    <footer class="site-footer">
-      <OpeningHours />
-      <section>
-        <h2>{clinic.name}</h2>
-        <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
-        <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
-        {clinic.bookingPhones.map((p) => <p>Tel.: {p.numbers.join(", ")} – {p.label}</p>)}
-      </section>
-    </footer>
+    <Footer />
+    <div class="mobile-bar">
+      <a class="btn btn-ghost" href={tel(primaryPhone)}>Zavolat</a>
+      <a class="btn btn-cta" href="/objednat">Objednat se</a>
+    </div>
+    <script>
+      // Highlight today's opening hours (Mon=1 … Fri=5), in Prague time.
+      const day = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Prague" })).getDay();
+      document.querySelectorAll(`[data-hours] [data-day="${day}"]`).forEach((el) => el.setAttribute("data-today", ""));
+    </script>
   </body>
 </html>
