@@ -1,20 +1,5 @@
 {
   "name": "Mediray s.r.o.",
-  "heroLead": "Akreditované pracoviště screeningu rakoviny prsu. Plně digitalizované, v 1. patře polikliniky Euroclinicum v Plzni.",
-  "highlights": [
-    {
-      "value": "od 1996",
-      "label": "péče v oboru radiodiagnostiky a sonografie"
-    },
-    {
-      "value": "od 2002",
-      "label": "akreditace MZ ČR ke screeningu rakoviny prsu"
-    },
-    {
-      "value": "2. atestace",
-      "label": "u všech našich lékařů"
-    }
-  ],
   "address": {
     "street": "Denisovo nábřeží 1000/4",
     "city": "301 00, Plzeň",
@@ -163,6 +148,5 @@
     "/images/galerie-09.jpg",
     "/images/galerie-10.jpg",
     "/images/tym-asistentky.jpg"
-  ],
-  "tagline": "Mediray – mamocentrum, ultrazvuk, skiagrafie Plzeň"
+  ]
 }

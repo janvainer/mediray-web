@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
 import Page from "../../layouts/Page.astro";
-import { formatDate } from "../../lib/site";
 
 export async function getStaticPaths() {
   const news = await getCollection("news", (n) => !n.data.draft);
@@ -10,10 +9,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Page title={entry.data.title} lead={formatDate(entry.data.date)} crumbs={[{ href: "/aktualne", label: "Aktuálně" }]}>
+<Page title={entry.data.title} crumbs={[{ href: "/aktualne", label: "Aktuálně" }]}>
   <article class="prose">
     {entry.data.image && <img class="article-image" src={entry.data.image} alt="" />}
     <Content />
   </article>
-  <a class="back-link" href="/aktualne">← Všechny aktuality</a>
+  <a class="back-link" href="/aktualne">← Aktuálně</a>
 </Page>

@@ -1,7 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import Page from "../../layouts/Page.astro";
-import { formatDate } from "../../lib/site";
 
 const news = (await getCollection("news", (n) => !n.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -13,10 +12,9 @@ const excerpt = (n: (typeof news)[number]) =>
   <div class="news-grid">
     {news.map((n) => (
       <a class="news-card" href={`/aktualne/${n.id}`}>
-        <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date)}</time>
         <h3>{n.data.title}</h3>
         <p>{excerpt(n)}</p>
-        <span class="more">Číst dále →</span>
+        <span class="more">Číst dále …</span>
       </a>
     ))}
   </div>

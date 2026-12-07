@@ -7,17 +7,16 @@ import { tel } from "../lib/site";
 <Page title="Kontakt" aside={false}>
   <div class="contact-grid">
     <div class="card card-navy">
-      <h3>Objednání</h3>
+      <h3>Objednání:</h3>
       {clinic.bookingPhones.map((p) => p.numbers.map((n) => (
         <a class="phone" href={tel(n)}><small>{p.label}</small><span>{n}</span></a>
       )))}
-      <a class="btn btn-cta" href="/objednat">Objednat se</a>
     </div>
     <div class="card">
       <h3>{clinic.name}</h3>
       <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
       <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />Fax: {clinic.fax}</p>
-      <p>GPS: {clinic.gps.lat}, {clinic.gps.lng}<br /><a href={clinic.mapUrl}>Zobrazit na Google maps →</a></p>
+      <p>GPS: {clinic.gps.lat}, {clinic.gps.lng}<br /><a href={clinic.mapUrl}>zobrazit na Google maps</a></p>
     </div>
     <div class="card">
       <h3>Provozní doba</h3>
