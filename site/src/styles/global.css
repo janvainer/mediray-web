@@ -292,11 +292,23 @@ p { margin: 0 0 1em; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
 .gallery button:hover img { transform: scale(1.04); }
 @media (max-width: 520px) { .gallery { grid-template-columns: 1fr 1fr; gap: .5rem; } }
-.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
-.lightbox::backdrop { background: rgb(7 29 51 / .9); }
-.lightbox img { max-width: 94vw; max-height: 86vh; width: auto; border-radius: var(--radius); }
-.lightbox form { text-align: right; }
-.lightbox button { background: none; border: 0; color: #fff; font: inherit; font-size: 1rem; padding: .5rem; cursor: pointer; }
+.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: rgb(7 29 51 / .94); color: #fff; }
+.lightbox::backdrop { background: rgb(7 29 51 / .6); }
+.lightbox figure { margin: 0; height: 100%; display: grid; place-items: center; align-content: center; gap: .75rem; padding: 3.5rem 4.5rem; }
+.lightbox img { max-width: 100%; max-height: calc(100dvh - 8rem); width: auto; height: auto; border-radius: var(--radius); box-shadow: 0 10px 40px rgb(0 0 0 / .35); user-select: none; }
+.lightbox figcaption { font-size: .9rem; color: #b4c7d8; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / .25); background: rgb(255 255 255 / .08); color: #fff; cursor: pointer; transition: background-color .15s; }
+.lb-btn:hover { background: rgb(255 255 255 / .2); }
+.lb-btn svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-close { top: 1rem; right: 1rem; }
+@media (max-width: 600px) {
+  .lightbox figure { padding: 3.5rem .5rem 5rem; }
+  .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
+  .lb-prev { left: calc(50% - 3.75rem); }
+  .lb-next { right: calc(50% - 3.75rem); }
+}
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
