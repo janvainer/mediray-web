@@ -1,16 +1,68 @@
 {
   "tiers": [
-    { "tier": 0, "name": "Základ", "about": "Jednoduchý facelift původního webu – stejný obsah i rozvržení." },
-    { "tier": 1, "name": "Doladění", "about": "Stejné rozvržení a obsah, jiná typografie, barvy a detaily." },
-    { "tier": 2, "name": "Nové rozvržení", "about": "Stejný obsah, nově uspořádané stránky a kompozice." },
-    { "tier": 3, "name": "Nový koncept", "about": "Volný návrh; obsah je kvůli designu místy přeuspořádán nebo upraven." }
+    {
+      "tier": 0,
+      "name": "Základ",
+      "about": "Jednoduchý facelift původního webu – stejný obsah i rozvržení."
+    },
+    {
+      "tier": 1,
+      "name": "Doladění",
+      "about": "Stejné rozvržení a obsah, jiná typografie, barvy a detaily."
+    },
+    {
+      "tier": 2,
+      "name": "Nové rozvržení",
+      "about": "Stejný obsah, nově uspořádané stránky a kompozice."
+    },
+    {
+      "tier": 3,
+      "name": "Nový koncept",
+      "about": "Volný návrh; obsah je kvůli designu místy přeuspořádán nebo upraven."
+    }
   ],
   "variants": [
-    { "id": "base", "tier": 0, "name": "Základ", "base": "/", "about": "Námořnická modrá, firemní modrá a zelená, písmo Jost, motiv rohových závorek z loga." },
-    { "id": "klasik", "tier": 1, "name": "Klasik", "base": "/navrh/klasik/", "about": "" },
-    { "id": "vzdusny", "tier": 1, "name": "Vzdušný", "base": "/navrh/vzdusny/", "about": "" },
-    { "id": "magazin", "tier": 2, "name": "Magazín", "base": "/navrh/magazin/", "about": "" },
-    { "id": "mozaika", "tier": 2, "name": "Mozaika", "base": "/navrh/mozaika/", "about": "" },
-    { "id": "pruvodce", "tier": 3, "name": "Průvodce", "base": "/navrh/pruvodce/", "about": "" }
+    {
+      "id": "base",
+      "tier": 0,
+      "name": "Základ",
+      "base": "/",
+      "about": "Námořnická modrá, firemní modrá a zelená, písmo Jost, motiv rohových závorek z loga."
+    },
+    {
+      "id": "klasik",
+      "tier": 1,
+      "name": "Klasik",
+      "base": "/navrh/klasik/",
+      "about": "Elegantní varianta soukromé kliniky: nadpisy, telefony a ordinační hodiny v jemném patkovém písmu, hluboká námořnická modrá s firemní modrou jako akcentem, teplá slonovinová a tenké linky."
+    },
+    {
+      "id": "vzdusny",
+      "tier": 1,
+      "name": "Vzdušný",
+      "base": "/navrh/vzdusny/",
+      "about": "Světlý a klidný vzhled: bílé a jemně modré plochy, firemní modrá v měkkých přechodech, zaoblené karty a tlačítka. Působí vzdušně a uklidňujícím dojmem."
+    },
+    {
+      "id": "magazin",
+      "tier": 2,
+      "name": "Magazín",
+      "base": "/navrh/magazin/",
+      "about": "Redakční styl jako v kvalitním časopise: velký elegantní titulek, výrazné fotografie a služby jako číslované řádky. Delší stránky se čtou jako článek s obsahem po straně."
+    },
+    {
+      "id": "mozaika",
+      "tier": 2,
+      "name": "Mozaika",
+      "base": "/navrh/mozaika/",
+      "about": "Web poskládaný z dlaždic jako moderní aplikace: na tmavě modrém pozadí bílé karty s objednáním, službami, provozní dobou a telefony. V mobilu se karty řadí pod sebe."
+    },
+    {
+      "id": "pruvodce",
+      "tier": 3,
+      "name": "Průvodce",
+      "base": "/navrh/pruvodce/",
+      "about": "Web uspořádaný podle toho, co pacient potřebuje: na úvodu si vybere vyšetření a hned vidí správné telefonní číslo. Stránky vyšetření fungují jako průvodce – pro koho, ceník, jak vyšetření probíhá. Texty jsou místy upravené."
+    }
   ]
 }

@@ -1,0 +1,49 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { u, tel, primaryPhone } from "../../../lib/site";
+
+interface Props { title?: string; description?: string; home?: boolean }
+const { title, description = "Mamocentrum, ultrazvuk a rentgen v Plzni. Akreditované pracoviště screeningu rakoviny prsu.", home = false } = Astro.props;
+const fullTitle = title ? `${title} | Mediray` : "Mediray – mamocentrum, ultrazvuk, skiagrafie Plzeň";
+// Non-production deployments are marked and kept out of search engines.
+const env = import.meta.env.PUBLIC_APP_ENV ?? "dev";
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a2239" />
+    {env !== "prod" && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={u("/favicon.ico")} sizes="48x48" />
+    <link rel="icon" href={u("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={u("/apple-touch-icon.png")} />
+    <link rel="manifest" href={u("/site.webmanifest")} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="cs_CZ" />
+  </head>
+  <body class:list={{ "is-home": home }}>
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    {env !== "prod" && <div class="env-banner">Testovací verze ({env})</div>}
+    <Header />
+    <main id="obsah">
+      <slot />
+    </main>
+    <Footer />
+    <nav class="dock" aria-label="Objednání">
+      <a class="dock-call" href={tel(primaryPhone)}><Icon name="phone" /><span>{primaryPhone}</span></a>
+      <a class="btn btn-cta" href={u("/kontakt")}><Icon name="calendar" />Objednat zde</a>
+    </nav>
+    <script>
+      // Highlight today's opening hours (Mon=1 … Fri=5), in Prague time.
+      const day = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Prague" })).getDay();
+      document.querySelectorAll(`[data-hours] [data-day="${day}"]`).forEach((el) => el.setAttribute("data-today", ""));
+    </script>
+  </body>
+</html>

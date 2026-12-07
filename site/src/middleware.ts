@@ -21,7 +21,7 @@ function withBase(html: string) {
 
 function switcher(pathname: string) {
   const current = variants.find((v) => v.id === import.meta.env.THEME) ?? variants[0];
-  const rel = localPath(pathname);
+  const rel = localPath(pathname) === "/404" ? "/" : localPath(pathname);
   const href = (base: string) => base.replace(/\/$/, "") + (rel === "/" ? "/" : rel);
   const groups = registry.tiers.map((t) => {
     const items = variants.filter((v) => v.tier === t.tier);
@@ -54,7 +54,9 @@ function switcher(pathname: string) {
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const res = await next();
   if (!res.headers.get("content-type")?.includes("text/html")) return res;
-  let html = withBase(await res.text());
+  // /navrhy/ links across variants with absolute paths; leave it as is.
+  const raw = await res.text();
+  let html = localPath(ctx.url.pathname) === "/navrhy" ? raw : withBase(raw);
   if (import.meta.env.PUBLIC_APP_ENV !== "prod") html = html.replace("</body>", `${switcher(ctx.url.pathname)}</body>`);
   return new Response(html, res);
 });

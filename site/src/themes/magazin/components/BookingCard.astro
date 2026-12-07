@@ -1,0 +1,16 @@
+---
+import clinic from "../../../data/clinic.json";
+import HoursTable from "./HoursTable.astro";
+import { u, tel } from "../../../lib/site";
+---
+<div class="booking">
+  <h2 class="booking-title">Objednání</h2>
+  <ul class="booking-phones">
+    {clinic.bookingPhones.map((p) => p.numbers.map((n) => (
+      <li><a href={tel(n)}><small>{p.label}</small><span>{n}</span></a></li>
+    )))}
+  </ul>
+  <a class="btn btn-ink btn-block" href={u("/kontakt")}>Objednat zde</a>
+  <h2 class="booking-title">Provozní doba</h2>
+  <HoursTable compact />
+</div>

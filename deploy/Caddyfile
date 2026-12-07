@@ -24,6 +24,9 @@
 
 	handle_errors 404 {
 		root * {$SITE_ROOT}
+		# Design variants (/navrh/<id>/…) have their own 404 page.
+		@variant path_regexp v ^/navrh/([a-z0-9-]+)/
+		rewrite @variant /navrh/{re.v.1}/404.html
 		rewrite * /404.html
 		file_server
 	}

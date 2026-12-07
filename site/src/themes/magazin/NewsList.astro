@@ -1,0 +1,23 @@
+---
+import Page from "./layouts/Page.astro";
+import { getNews, excerpt } from "../../lib/content";
+import { u, formatDate } from "../../lib/site";
+
+const news = await getNews();
+---
+<Page title="Aktuálně" aside={false} wide>
+  <ol class="news-index">
+    {news.map((n, i) => (
+      <li>
+        <a class:list={["news-row", { "has-img": n.data.image }]} href={u(`/aktualne/${n.id}`)}>
+          <div class="news-text">
+            <h2>{n.data.title}</h2>
+            <p>{excerpt(n)}</p>
+            <span class="more">Číst dále …</span>
+          </div>
+          {n.data.image && <div class="news-thumb"><img src={u(n.data.image)} alt="" loading={i < 3 ? "eager" : "lazy"} /></div>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</Page>

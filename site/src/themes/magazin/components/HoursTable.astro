@@ -1,0 +1,18 @@
+---
+// Opening hours as a typographic table with dotted leaders.
+import clinic from "../../../data/clinic.json";
+interface Props { compact?: boolean; notes?: boolean; caption?: string }
+const { compact = false, notes = false, caption } = Astro.props;
+---
+<table class:list={["hours", { "hours-compact": compact }]} data-hours>
+  {caption && <caption class="sr-only">{caption}</caption>}
+  <tbody>
+    {clinic.hours.map((h, i) => (
+      <tr data-day={i + 1}>
+        <th scope="row"><span>{h.day}</span></th>
+        <td>{h.from}–{h.to}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+{notes && <div class="hours-notes">{clinic.hoursNotes.map((n) => <p>{n}</p>)}</div>}

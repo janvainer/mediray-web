@@ -1,0 +1,33 @@
+---
+import { u } from "../../../lib/site";
+import clinic from "../../../data/clinic.json";
+const { staff = false } = Astro.props;
+---
+<ul class="team">
+  {clinic.doctors.map((d) => (
+    <li>
+      <figure>
+        <div class="portrait"><img src={u(d.photo)} alt={d.name} width="178" height="178" loading="lazy" /></div>
+        <figcaption>
+          <strong>{d.name}</strong>
+          {d.role && <span>{d.role}</span>}
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+{staff && (
+  <div class="staff">
+    {clinic.staffGroups.map((g) => g.photo && (
+      <figure class="staff-photo"><img src={u(g.photo)} alt={g.title} loading="lazy" /></figure>
+    ))}
+    <div class="staff-lists">
+      {clinic.staffGroups.map((g) => (
+        <div>
+          <h4>{g.title}</h4>
+          <ul>{g.people.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+)}

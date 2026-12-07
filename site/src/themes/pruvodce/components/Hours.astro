@@ -1,0 +1,12 @@
+---
+// Opening hours; today's row is highlighted by the script in Base.astro.
+import { clinic } from "../../../lib/content";
+interface Props { notes?: boolean; dark?: boolean }
+const { notes = false, dark = false } = Astro.props;
+---
+<dl class:list={["hours", { "hours-dark": dark }]} data-hours>
+  {clinic.hours.map((h, i) => (
+    <div class="hours-row" data-day={i + 1}><dt>{h.day}</dt><dd>{h.from}–{h.to}</dd></div>
+  ))}
+</dl>
+{notes && <ul class="hours-notes">{clinic.hoursNotes.map((n) => <li>{n}</li>)}</ul>}

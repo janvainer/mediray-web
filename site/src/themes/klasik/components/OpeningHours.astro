@@ -1,0 +1,16 @@
+---
+import clinic from "../../../data/clinic.json";
+---
+<section class="hours-strip" aria-labelledby="hours-title">
+  <div class="wrap">
+    <div class="hours-head">
+      <h2 id="hours-title">Provozní doba</h2>
+    </div>
+    <div class="hours-grid" data-hours>
+      {clinic.hours.map((h, i) => (
+        <div class="hours-day" data-day={i + 1}><span class="d">{h.day}</span><span class="t">{h.from}–{h.to}</span></div>
+      ))}
+    </div>
+    <div class="hours-notes">{clinic.hoursNotes.map((n) => <p>{n}</p>)}</div>
+  </div>
+</section>

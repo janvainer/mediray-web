@@ -1,0 +1,137 @@
+---
+import Base from "./layouts/Base.astro";
+import Icon from "./components/Icon.astro";
+import Hours from "./components/Hours.astro";
+import Team from "./components/Team.astro";
+import { paths, phones, facts } from "./content/guides";
+import { clinic, getNews, excerpt } from "../../lib/content";
+import { u, tel, formatDate } from "../../lib/site";
+
+const news = (await getNews()).slice(0, 3);
+---
+<Base>
+  <section class="home-hero" aria-labelledby="home-h1">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow eyebrow-light">Mediray s.r.o. · Plzeň</p>
+        <h1 id="home-h1">Mamocentrum, ultrazvuk a&nbsp;rentgen v&nbsp;Plzni</h1>
+        <p class="hero-question">Na jaké vyšetření se chystáte? Vyberte – ukážeme vám, co budete potřebovat a&nbsp;kam zavolat.</p>
+      </div>
+      <aside class="hero-phones" aria-label="Objednání po telefonu">
+        <p class="hero-phones-title">Objednání po telefonu</p>
+        {(["breast", "other"] as const).map((k) => (
+          <div class="hero-line">
+            <p><strong>{phones[k].title}</strong><span>{phones[k].hint}</span></p>
+            <div class="hero-line-nums">{phones[k].numbers.map((n) => <a href={tel(n)}>{n}</a>)}</div>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section class="paths-wrap" aria-label="Vyberte vyšetření">
+    <div class="wrap">
+      <ol class="paths">
+        {paths.map((p, i) => (
+          <li class="path frame">
+            <div class="path-media"><img src={u(p.image)} alt="" loading={i === 0 ? "eager" : "lazy"} width="640" height="420" /></div>
+            <div class="path-body">
+              <span class="path-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h2><a class="path-link" href={u(p.href)}>{p.title}</a></h2>
+              <p class="path-sub">{p.sub}</p>
+              <ul class="ticks">{p.points.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+              <div class="path-actions">
+                <span class="btn btn-primary path-go" aria-hidden="true">Průvodce vyšetřením <Icon name="arrow" /></span>
+                <div class="path-phone">
+                  <span class="label">Objednání{p.phone === "breast" ? " vyšetření prsu" : ""}</span>
+                  {phones[p.phone].numbers.map((n) => <a class="phone-link" href={tel(n)}><Icon name="phone" /><span>{n}</span></a>)}
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section practical" aria-labelledby="prakticke-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Než k nám vyrazíte</p>
+        <h2 id="prakticke-h">Kde nás najdete a kdy máme otevřeno</h2>
+      </div>
+      <div class="practical-grid">
+        <div class="tile tile-hours">
+          <h3><Icon name="clock" />Provozní doba</h3>
+          <Hours notes />
+        </div>
+        <div class="tile">
+          <h3><Icon name="pin" />Adresa</h3>
+          <p class="big">{clinic.address.street}<br />{clinic.address.city}</p>
+          <p>{clinic.address.note}</p>
+          <p><a class="arrow-link" href={u("/kontakt")}>Mapa a kontakty <Icon name="arrow" /></a></p>
+        </div>
+        <div class="tile">
+          <h3><Icon name="car" />Parkování zdarma</h3>
+          <p>Na parkovišti přímo vedle polikliniky. Obsluha parkoviště vám vydá kupon – necháte si ho potvrdit u nás na recepci.</p>
+        </div>
+        <div class="tile">
+          <h3><Icon name="card" />Pojišťovny</h3>
+          <p>Jsme smluvní zařízení pojišťoven:</p>
+          <ul class="chips">{clinic.insurers.map((i) => <li>{i}</li>)}</ul>
+          <p class="small">Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu. Všechna vyšetření nabízíme i samoplátcům.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section quality" aria-labelledby="kvalita-h">
+    <div class="wrap quality-grid">
+      <div class="quality-photo frame frame-light">
+        <img src={u("/images/mamograf-planmed-clarity.jpg")} alt="Mamograf Planmed Clarity v našem mamocentru" loading="lazy" width="1333" height="2000" />
+      </div>
+      <div>
+        <p class="eyebrow eyebrow-light">Proč Mediray</p>
+        <h2 id="kvalita-h">Akreditované mamocentrum s&nbsp;tradicí od roku 1996</h2>
+        <p class="quality-lead">Jsme nestátní ambulantní zdravotnické zařízení v oboru radiodiagnostiky a sonografie, v 1. patře polikliniky Euroclinicum na Denisově nábřeží.</p>
+        <ul class="facts">
+          {facts.map((f) => <li><strong>{f.big}</strong><span>{f.text}</span></li>)}
+        </ul>
+        <a class="btn btn-light" href={u("/o-nas")}>O nás a náš tým <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tym-h">
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Lékaři</p>
+          <h2 id="tym-h">Náš lékařský tým se vám bude plně věnovat</h2>
+          <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru a rádi vám věnují dostatek času – při vyšetření i na vaše otázky.</p>
+        </div>
+      </div>
+      <Team />
+    </div>
+  </section>
+
+  <section class="section section-soft" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Aktuálně</p>
+          <h2 id="news-h">Novinky z pracoviště</h2>
+        </div>
+        <a class="arrow-link" href={u("/aktualne")}>Všechny aktuality <Icon name="arrow" /></a>
+      </div>
+      <ul class="news-list">
+        {news.map((n) => (
+          <li class="news-item">
+            <h3><a href={u(`/aktualne/${n.id}`)}>{n.data.title}</a></h3>
+            <p>{excerpt(n)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,65 @@
+---
+import Base from "./layouts/Base.astro";
+import Team from "./components/Team.astro";
+import Hours from "./components/Hours.astro";
+import Booking from "./components/Booking.astro";
+import Icon from "./components/Icon.astro";
+import { clinic, getPage } from "../../lib/content";
+import { u, tel, primaryPhone } from "../../lib/site";
+
+const intro = await getPage("uvod");
+const svcClass = ["svc-a", "svc-b", "svc-c"];
+---
+<Base home>
+  <section class="home-band" aria-label="Mediray">
+    <div class="wrap bento">
+      <div class="tile tile-hero brackets">
+        <h1>{intro.title}</h1>
+        <div class="hero-actions">
+          <a class="btn btn-cta btn-lg" href={u("/kontakt")}><Icon name="calendar" />Objednat zde</a>
+          <a class="btn btn-outline btn-lg" href={tel(primaryPhone)}><Icon name="phone" />{primaryPhone}</a>
+        </div>
+      </div>
+
+      <div class="tile tile-photo tile-photo-hero">
+        <img src={u("/images/pozadi.jpg")} alt="" width="1680" height="867" fetchpriority="high" />
+      </div>
+
+      {clinic.services.map((s, i) => (
+        <a class:list={["tile tile-service", svcClass[i], { "tile-blue": i === 0 }]} href={u(s.href)}>
+          <span class="svc-ico"><img src={u(s.icon)} alt="" /></span>
+          <h2>{s.title}{s.subtitle && <small>{s.subtitle}</small>}</h2>
+          <p>{s.text}</p>
+          <span class="more">Více zde<Icon name="arrow" /></span>
+        </a>
+      ))}
+
+      <div class="tile tile-hours"><Hours notes /></div>
+
+      <div class="tile tile-contact"><Booking extra /></div>
+
+      <div class="tile tile-photo tile-photo-side">
+        <img src={u("/images/galerie-10.jpg")} alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="home-light">
+    <div class="wrap bento">
+      <div class="tile tile-intro">
+        <div class="intro-text brackets"><intro.Content /></div>
+      </div>
+      {["galerie-01", "galerie-05", "galerie-03"].map((f, i) => (
+        <div class:list={["tile tile-photo", `ph-${i + 1}`]}><img src={u(`/images/${f}.jpg`)} alt="" loading="lazy" /></div>
+      ))}
+
+      <div class="tile tile-team">
+        <div class="team-head">
+          <h2>Náš lékařský tým se vám bude plně věnovat</h2>
+          <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
+        </div>
+        <Team />
+      </div>
+    </div>
+  </section>
+</Base>

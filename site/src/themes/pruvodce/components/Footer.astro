@@ -1,0 +1,46 @@
+---
+import logoWhite from "../assets/logo-white.svg";
+import Hours from "./Hours.astro";
+import { guideNav, clinicNav } from "./nav";
+import { phones } from "../content/guides";
+import { clinic } from "../../../lib/content";
+import { u, tel } from "../../../lib/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <section class="footer-brand">
+      <a class="logo" href={u("/")}><img src={logoWhite.src} alt="mediray" width="240" height="113" /></a>
+      <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
+      <p><a href={clinic.mapUrl}>zobrazit na Google maps</a></p>
+    </section>
+    <section>
+      <h2>Objednání</h2>
+      {(["breast", "other"] as const).map((k) => (
+        <p class="footer-phone">
+          <span class="label">{phones[k].title} <small>({phones[k].original})</small></span>
+          <span>{phones[k].numbers.map((n) => <a href={tel(n)}>{n}</a>)}</span>
+        </p>
+      ))}
+      <p><a href={`mailto:${clinic.email}`}>{clinic.email}</a><br /><span class="muted">Fax: {clinic.fax}</span></p>
+    </section>
+    <section>
+      <h2>Provozní doba</h2>
+      <Hours dark />
+    </section>
+    <section>
+      <h2>Vyšetření</h2>
+      <ul class="footer-links">
+        {guideNav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+        <li><a href={u("/dotaznik")}>Dotazník k mamografii</a></li>
+      </ul>
+      <h2 class="mt">Mediray</h2>
+      <ul class="footer-links">
+        {clinicNav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </section>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap"><span>© {year} {clinic.name}</span></div>
+  </div>
+</footer>

@@ -1,0 +1,9 @@
+---
+import Page from "./layouts/Page.astro";
+import { getPage } from "../../lib/content";
+
+const page = await getPage("dotaznik");
+---
+<Page title={page.title} crumbs={[{ href: "/o-nas/mamocentrum", label: "Mamocentrum" }]}>
+  <div class="prose prose-form"><page.Content /></div>
+</Page>

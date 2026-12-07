@@ -1,0 +1,30 @@
+---
+import logoWhite from "../assets/logo-white.svg";
+import Hours from "./Hours.astro";
+import Booking from "./Booking.astro";
+import Icon from "./Icon.astro";
+import clinic from "../../../data/clinic.json";
+import { u, nav } from "../../../lib/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <section class="ftile ftile-brand">
+        <a class="logo" href={u("/")}><img src={logoWhite.src} alt="mediray" width="240" height="113" /></a>
+        <p class="addr"><Icon name="pin" /><span>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</span></p>
+        <p><a class="ulink" href={clinic.mapUrl}>zobrazit na Google maps</a></p>
+      </section>
+      <section class="ftile">
+        <Booking extra />
+      </section>
+      <section class="ftile">
+        <Hours />
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} {clinic.name}</span>
+      <ul>{nav.map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>

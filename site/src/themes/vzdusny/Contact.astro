@@ -1,0 +1,39 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import { clinic } from "../../lib/content";
+import { tel } from "../../lib/site";
+
+// Google Maps embed (no API key): the address goes base64-encoded into the
+// "pb" parameter, the same form Google's own share → embed produces.
+const address = `${clinic.address.street}, ${clinic.address.city}`;
+const mapSrc = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1z${Buffer.from(address).toString("base64url")}!6i16!3m1!1scs!5m1!1scs`;
+---
+<Page title="Kontakt" aside={false}>
+  <div class="contact-grid">
+    <div class="card card-navy">
+      <h3 class="card-title"><span class="ico-dot"><Icon name="phone" /></span>Objednání:</h3>
+      {clinic.bookingPhones.map((p) => p.numbers.map((n) => (
+        <a class="phone" href={tel(n)}><small>{p.label}</small><span>{n}</span></a>
+      )))}
+    </div>
+    <div class="card">
+      <h3 class="card-title"><span class="ico-dot"><Icon name="pin" /></span>{clinic.name}</h3>
+      <p>{clinic.address.street}<br />{clinic.address.city}<br />{clinic.address.note}</p>
+      <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a><br />Fax: {clinic.fax}</p>
+      <p>GPS: {clinic.gps.lat}, {clinic.gps.lng}<br /><a href={clinic.mapUrl}>zobrazit na Google maps</a></p>
+    </div>
+    <div class="card">
+      <h3 class="card-title"><span class="ico-dot"><Icon name="clock" /></span>Provozní doba</h3>
+      <dl class="hours-mini" data-hours>
+        {clinic.hours.map((h, i) => (<><dt data-day={i + 1}>{h.day}</dt><dd data-day={i + 1}>{h.from}–{h.to}</dd></>))}
+      </dl>
+      {clinic.hoursNotes.map((n) => <p class="note">{n}</p>)}
+    </div>
+  </div>
+  <div class="map-frame">
+    <iframe class="map" title="Mapa – Mediray, Denisovo nábřeží 4, Plzeň" loading="lazy"
+      src={mapSrc}
+      referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</Page>
