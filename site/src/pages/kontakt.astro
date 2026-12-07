@@ -3,6 +3,11 @@ import Page from "../layouts/Page.astro";
 import Icon from "../components/Icon.astro";
 import clinic from "../data/clinic.json";
 import { tel } from "../lib/site";
+
+// Google Maps embed (no API key): the address goes base64-encoded into the
+// "pb" parameter, the same form Google's own share → embed produces.
+const address = `${clinic.address.street}, ${clinic.address.city}`;
+const mapSrc = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1z${Buffer.from(address).toString("base64url")}!6i16!3m1!1scs!5m1!1scs`;
 ---
 <Page title="Kontakt" aside={false}>
   <div class="contact-grid">
@@ -27,5 +32,6 @@ import { tel } from "../lib/site";
     </div>
   </div>
   <iframe class="map" style="margin-top:2rem" title="Mapa – Mediray, Denisovo nábřeží 4, Plzeň" loading="lazy"
-    src={`https://www.openstreetmap.org/export/embed.html?bbox=${clinic.gps.lng - 0.006}%2C${clinic.gps.lat - 0.003}%2C${clinic.gps.lng + 0.006}%2C${clinic.gps.lat + 0.003}&layer=mapnik&marker=${clinic.gps.lat}%2C${clinic.gps.lng}`}></iframe>
+    src={mapSrc}
+    referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </Page>
