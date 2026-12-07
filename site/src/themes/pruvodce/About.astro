@@ -10,12 +10,12 @@ const page = await getPage("o-nas");
 const staff = clinic.staffGroups;
 ---
 <Page title={page.title} eyebrow="Mediray s.r.o. · od roku 1996" lead={page.lead}>
-  <div slot="hero-side" class="hero-photo frame"><img src={u("/images/galerie-09.jpg")} alt="" width="640" height="480" /></div>
+  <div slot="hero-side" class="hero-photo"><img src={u("/images/galerie-09.jpg")} alt="" width="640" height="480" /></div>
   <section class="section-tight">
     <div class="wrap">
       <h2 class="visually-hidden">Kvalita a akreditace</h2>
       <ul class="facts facts-cards">
-        {facts.map((f) => <li class="frame"><strong>{f.big}</strong><span>{f.text}</span></li>)}
+        {facts.map((f) => <li><strong>{f.big}</strong><span>{f.text}</span></li>)}
       </ul>
     </div>
   </section>

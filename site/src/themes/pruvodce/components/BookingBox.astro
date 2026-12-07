@@ -10,7 +10,7 @@ interface Props { kind: PhoneKind; id?: string; compact?: boolean }
 const { kind, id, compact = false } = Astro.props;
 const p = phones[kind];
 ---
-<section class:list={["booking frame", { "booking-compact": compact }]} id={id} aria-labelledby={`${id ?? "booking"}-h`}>
+<section class:list={["booking", { "booking-compact": compact }]} id={id} aria-labelledby={`${id ?? "booking"}-h`}>
   <p class="eyebrow eyebrow-light">Objednání</p>
   <h2 id={`${id ?? "booking"}-h`} class="booking-title">{p.title}<small>{p.hint}</small></h2>
   <PhoneLinks kind={kind} size="lg" />

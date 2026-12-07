@@ -13,7 +13,7 @@ const news = (await getNews()).slice(0, 3);
   <section class="home-hero" aria-labelledby="home-h1">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow eyebrow-light">Mediray s.r.o. · Plzeň</p>
+        <p class="eyebrow">Mediray s.r.o. · Plzeň</p>
         <h1 id="home-h1">Mamocentrum, ultrazvuk a&nbsp;rentgen v&nbsp;Plzni</h1>
         <p class="hero-question">Na jaké vyšetření se chystáte? Vyberte – ukážeme vám, co budete potřebovat a&nbsp;kam zavolat.</p>
       </div>
@@ -33,7 +33,7 @@ const news = (await getNews()).slice(0, 3);
     <div class="wrap">
       <ol class="paths">
         {paths.map((p, i) => (
-          <li class="path frame">
+          <li class="path">
             <div class="path-media"><img src={u(p.image)} alt="" loading={i === 0 ? "eager" : "lazy"} width="640" height="420" /></div>
             <div class="path-body">
               <span class="path-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -41,7 +41,7 @@ const news = (await getNews()).slice(0, 3);
               <p class="path-sub">{p.sub}</p>
               <ul class="ticks">{p.points.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
               <div class="path-actions">
-                <span class="btn btn-primary path-go" aria-hidden="true">Průvodce vyšetřením <Icon name="arrow" /></span>
+                <span class="arrow-link path-go" aria-hidden="true">Průvodce vyšetřením <Icon name="arrow" /></span>
                 <div class="path-phone">
                   <span class="label">Objednání{p.phone === "breast" ? " vyšetření prsu" : ""}</span>
                   {phones[p.phone].numbers.map((n) => <a class="phone-link" href={tel(n)}><Icon name="phone" /><span>{n}</span></a>)}
@@ -87,17 +87,17 @@ const news = (await getNews()).slice(0, 3);
 
   <section class="section quality" aria-labelledby="kvalita-h">
     <div class="wrap quality-grid">
-      <div class="quality-photo frame frame-light">
+      <div class="quality-photo">
         <img src={u("/images/mamograf-planmed-clarity.jpg")} alt="Mamograf Planmed Clarity v našem mamocentru" loading="lazy" width="1333" height="2000" />
       </div>
       <div>
-        <p class="eyebrow eyebrow-light">Proč Mediray</p>
+        <p class="eyebrow">Proč Mediray</p>
         <h2 id="kvalita-h">Akreditované mamocentrum s&nbsp;tradicí od roku 1996</h2>
         <p class="quality-lead">Jsme nestátní ambulantní zdravotnické zařízení v oboru radiodiagnostiky a sonografie, v 1. patře polikliniky Euroclinicum na Denisově nábřeží.</p>
         <ul class="facts">
           {facts.map((f) => <li><strong>{f.big}</strong><span>{f.text}</span></li>)}
         </ul>
-        <a class="btn btn-light" href={u("/o-nas")}>O nás a náš tým <Icon name="arrow" /></a>
+        <a class="btn btn-outline" href={u("/o-nas")}>O nás a náš tým <Icon name="arrow" /></a>
       </div>
     </div>
   </section>

@@ -1,6 +1,0 @@
----
-import clinic from "../../../data/clinic.json";
----
-<dl class="hours-mini" data-hours>
-  {clinic.hours.map((h, i) => (<><dt data-day={i + 1}>{h.day}</dt><dd data-day={i + 1}>{h.from}–{h.to}</dd></>))}
-</dl>

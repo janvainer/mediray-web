@@ -16,7 +16,7 @@ const mapSrc = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1z${Buf
     <section id="objednani" class="lines" aria-labelledby="objednani-h">
       <h2 id="objednani-h" class="visually-hidden">Objednání:</h2>
       {(["breast", "other"] as const).map((k) => (
-        <div class:list={["line frame", { "line-dark": k === "breast" }]}>
+        <div class:list={["line", { "line-dark": k === "breast" }]}>
           <p class="eyebrow">{k === "breast" ? "Mamocentrum" : "Ultrazvuk · rentgen"}</p>
           <h3>{phones[k].title}<small>{phones[k].hint}</small></h3>
           <PhoneLinks kind={k} size="lg" />
