@@ -9,7 +9,11 @@ import { phones } from "../content/guides";
 import { clinic } from "../../../lib/content";
 import { u, tel } from "../../../lib/site";
 
-const callNumbers = [phones.breast.numbers[0], phones.other.numbers[0]];
+// Health-problems warning: both lines, with the booking-line name under the number.
+const callLines = [
+  { n: phones.breast.numbers[0], label: phones.breast.title },
+  { n: phones.other.numbers[0], label: phones.other.title },
+];
 const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
 ---
 <Page title="Objednejte se na preventivní vyšetření prsu" plain phone="breast">
@@ -26,8 +30,16 @@ const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
     <form class="bk" id="bk" novalidate>
       <!-- 1 · exam -->
       <section class="bk-step" data-step="1" aria-labelledby="bk1-h">
+        <div class="bk-stop" role="note" aria-labelledby="bk-stop-text">
+          <span class="bk-stop-icon" aria-hidden="true"><Icon name="alert" /></span>
+          <p id="bk-stop-text" class="bk-stop-text">Tento formulář není určen k objednání vyšetření v případě zdravotních potíží, v takovém případě je nutné se objednat telefonicky – {callLines.map((c, i) => <>{i > 0 && ", "}<span class="nowrap">{c.n}</span></>)}.</p>
+          <ul class="bk-stop-calls">
+            {callLines.map((c) => (
+              <li><a class="bk-call" href={tel(c.n)}><Icon name="phone" /><span><b>{c.n}</b><small>{c.label}</small></span></a></li>
+            ))}
+          </ul>
+        </div>
         <h2 id="bk1-h" tabindex="-1">Vyberte vyšetření</h2>
-        <p class="bk-note">Tento formulář není určen k objednání vyšetření v případě zdravotních potíží, v takovém případě je nutné se objednat telefonicky – {callNumbers.map((n, i) => <>{i > 0 && ", "}<a href={tel(n)}>{n}</a></>)}.</p>
         <div class="bk-choices">
           <button type="button" class="bk-choice" data-exam="mamo">
             <span class="bk-choice-title">Mamograf</span>
@@ -45,15 +57,15 @@ const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
       <!-- 2a · mammography conditions -->
       <section class="bk-step" data-step="2" data-exam-only="mamo" aria-labelledby="bk2m-h" hidden>
         <h2 id="bk2m-h" tabindex="-1">Mamograf – podmínky</h2>
-        <p>Na preventivní vyšetření může přijít každá žena od 40 let, a to při dodržení minimálního intervalu jednoho roku (tj. nejméně 365 dní) od předchozí mamografie.</p>
+        <p>Na preventivní vyšetření může přijít každá žena <strong>od 40 let</strong>, a to při dodržení minimálního intervalu jednoho roku (tj. <strong>nejméně 365 dní</strong>) od předchozí mamografie.</p>
         <p><strong>Ovšem pouze při splnění určitých podmínek Vám mamograf hradí zdravotní pojišťovna:</strong></p>
         <ul class="bk-conds">
-          <li><Icon name="check" />Je Vám více než 45 let</li>
-          <li><Icon name="check" />Od Vašeho posledního preventivního mamografického vyšetření hrazeného zdravotní pojišťovnou uplynuly alespoň 2 roky (nejméně 730 dní) a zároveň od jakéhokoliv posledního mamografického vyšetření (např. provedeného jako samoplátce) uplynul více než 1 rok (nejméně 365 dní)</li>
-          <li><Icon name="check" />Máte žádanku od Vašeho gynekologa nebo praktického lékaře na preventivní (screeningovou) mamografii</li>
-          <li><Icon name="check" />Máte platné zdravotní pojištění</li>
+          <li><Icon name="check" /><span><strong>Je Vám více než 45 let</strong></span></li>
+          <li><Icon name="check" /><span>Od Vašeho posledního preventivního mamografického vyšetření hrazeného zdravotní pojišťovnou uplynuly <strong>alespoň 2 roky (nejméně 730 dní)</strong> a zároveň od jakéhokoliv posledního mamografického vyšetření (např. provedeného jako samoplátce) uplynul <strong>více než 1 rok (nejméně 365 dní)</strong></span></li>
+          <li><Icon name="check" /><span>Máte <strong>žádanku od Vašeho gynekologa nebo praktického lékaře</strong> na preventivní (screeningovou) mamografii</span></li>
+          <li><Icon name="check" /><span>Máte <strong>platné zdravotní pojištění</strong></span></li>
         </ul>
-        <p>V ostatních případech si žena vyšetření hradí sama dle <a href={u("/o-nas/mamocentrum#cenik")} target="_blank">platného ceníku</a>.</p>
+        <p>V ostatních případech si žena vyšetření <strong>hradí sama</strong> dle <a href={u("/o-nas/mamocentrum#cenik")} target="_blank">platného ceníku</a>.</p>
         <p class="muted">U mladších žen lze provést preventivní ultrazvukové vyšetření za úhradu.</p>
         <label class="bk-ack"><input type="checkbox" data-ack /> <span>Informace jsem ČETLA a beru je na vědomí</span></label>
         <div class="bk-actions">

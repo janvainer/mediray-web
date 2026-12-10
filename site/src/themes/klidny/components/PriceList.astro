@@ -1,0 +1,20 @@
+---
+// Price list: exam name left, price right, thin dividers. A row without a
+// price shows its `todo` placeholder instead; `link` adds a pointer below the name.
+import Icon from "./Icon.astro";
+import type { PriceItem } from "../content/guides";
+import { u } from "../../../lib/site";
+interface Props { items: PriceItem[]; label: string }
+const { items, label } = Astro.props;
+---
+<dl class="price-list" aria-label={label}>
+  {items.map((p) => (
+    <div class="pl-row">
+      <dt>
+        {p.item}
+        {p.link && <a class="pl-link" href={u(p.link.href)}>{p.link.label} <Icon name="arrow" /></a>}
+      </dt>
+      <dd>{p.price ? p.price : <span class="placeholder">{p.todo}</span>}</dd>
+    </div>
+  ))}
+</dl>

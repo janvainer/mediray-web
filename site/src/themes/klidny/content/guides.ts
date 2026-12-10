@@ -6,6 +6,21 @@ import { clinic } from "../../../lib/content";
 
 export type PhoneKind = "breast" | "other";
 
+/** One "Pro koho" card. `fig`: big key figure (else `icon`, default steth). `todo`: visible [doplnit] line. */
+export type AudienceItem = {
+  who: string; fig?: string; icon?: string; what: string; need?: string; todo?: string;
+  pay: string; kind: "zp" | "self" | "mixed" | "acute"; wide?: boolean;
+};
+/** One price-list row; without `price` the `todo` placeholder shows instead. */
+export type PriceItem = { item: string; price?: string; todo?: string; link?: { href: string; label: string } };
+/** One step of "Jak vyšetření probíhá". */
+export type StepItem = { title: string; text?: string; todo?: string; link?: { href: string; label: string } };
+
+// Shared lines from o-nas.md (insurers, acute care, self-payers).
+const insurersLine = `Jsme smluvní zdravotnické zařízení pojišťoven ${clinic.insurers.join(", ")}.`;
+const acuteLine = "Akutní vyšetření poskytujeme všem klientům bez ohledu na jejich zdravotní pojišťovnu.";
+const selfLine = "Všechna prováděná vyšetření nabízíme také samoplátcům.";
+
 /** Booking lines from clinic.json, with plain-language labels. */
 export const phones: Record<PhoneKind, { title: string; hint: string; numbers: string[]; original: string }> = {
   breast: {
@@ -119,8 +134,9 @@ export const mamo = {
       pay: "Každý druhý rok hradíte sama",
       need: "",
       kind: "mixed",
+      wide: true,
     },
-  ],
+  ] as AudienceItem[],
   youngNote:
     "Rakovina prsu se může objevit i u mladé ženy. Objednejte se proto vždy, když máte jakoukoli pochybnost – i když to váš lékař považuje za zbytečné.",
   menNote: "Rakovina prsu se nevyhýbá ani mužům, i když je méně častá. Při jakémkoli zduření prsu přijďte na vyšetření.",
@@ -130,7 +146,7 @@ export const mamo = {
     { item: "Mamografie (prsy s implantáty i bez nich)", price: "1 200 Kč" },
     { item: "Ultrazvuk prsů a spádových uzlin", price: "1 000 Kč" },
     { item: "Ultrazvuk prsů s implantáty včetně spádových uzlin", price: "1 000 Kč" },
-  ],
+  ] as PriceItem[],
   priceNote:
     "Platí od 1. 3. 2026 pro samoplátkyně. Na vyšetření prsů žen do 45 let většina zdravotních pojišťoven přispívá v rámci svých preventivních (bonusových) programů, obvykle 500–700 Kč. Využít lze i slevový kupon z každoroční akce Ženy ženám.",
   steps: [
@@ -155,7 +171,7 @@ export const mamo = {
       title: "Odcházíte s výsledkem",
       text: "Výsledek vyšetření dostanete vždy hned do ruky.",
     },
-  ],
+  ] as StepItem[],
   duration: "Vyšetření trvá většinou 10–20 minut. Pokud doplňujeme ultrazvuk, počítejte s delším časem.",
   more: [
     {
@@ -241,6 +257,37 @@ export const usg = {
       items: ["Dvě a více cév, např. cévy krku", "Tepny dolních končetin", "Žíly dolních končetin"],
     },
   ],
+  insurersLine,
+  audiences: [
+    {
+      who: "Pojištěnci smluvních pojišťoven",
+      icon: "shield",
+      what: "Ultrazvuk břicha, ledvin a močových cest, měkkých tkání, štítné žlázy i cév",
+      todo: "[doplnit: je potřeba žádanka od lékaře?]",
+      pay: "Hradí pojišťovna",
+      kind: "zp",
+    },
+    {
+      who: "Akutní vyšetření",
+      icon: "clock",
+      what: acuteLine,
+      pay: "Bez ohledu na pojišťovnu",
+      kind: "acute",
+    },
+    {
+      who: "Samoplátci",
+      icon: "card",
+      what: selfLine,
+      todo: "[doplnit: je potřeba žádanka od lékaře, pokud si vyšetření hradíte sami?]",
+      pay: "Hradíte sami",
+      kind: "self",
+      wide: true,
+    },
+  ] as AudienceItem[],
+  prices: [
+    { item: "Ultrazvuková vyšetření (břicho, ledviny, měkké tkáně, štítná žláza, cévy)", todo: "[doplnit: ceník pro samoplátce]" },
+    { item: "Ultrazvuk prsů a spádových uzlin", price: "1 000 Kč", link: { href: "/o-nas/mamocentrum#cenik", label: "Ceník vyšetření prsu" } },
+  ] as PriceItem[],
   breastNote:
     "Ultrazvuk prsů včetně spádových uzlin má být prováděn výhradně v mamocentru, kde jsou dostupné i ostatní metody a je zajištěna kvalita. Objednáte ho na lince pro vyšetření prsu.",
 };
@@ -253,6 +300,61 @@ export const rtg = {
   eyebrow: "Skiagrafie · OPG",
   intro:
     "Rentgenové (skiagrafické) snímky děláme na přístroji s přímou digitalizací, s minimální dávkou záření.",
+  insurersLine,
+  audiences: [
+    {
+      who: "Pacienti specialistů a praktických lékařů",
+      fig: "RTG",
+      what: "Rentgenové (skiagrafické) snímky pro potřeby lékařů z budovy polikliniky i mimo ni",
+      need: "Na vyšetření vás posílá váš lékař.",
+      todo: "[doplnit: je potřeba žádanka od lékaře?]",
+      pay: "Hradí pojišťovna",
+      kind: "zp",
+    },
+    {
+      who: "Pacienti stomatologů",
+      fig: "OPG",
+      what: "Panoramatické snímky zubů pro potřeby stomatologů",
+      need: "Na vyšetření vás posílá váš zubní lékař.",
+      todo: "[doplnit: je potřeba žádanka od stomatologa?]",
+      pay: "Hradí pojišťovna",
+      kind: "zp",
+    },
+    {
+      who: "Akutní vyšetření",
+      icon: "clock",
+      what: acuteLine,
+      pay: "Bez ohledu na pojišťovnu",
+      kind: "acute",
+    },
+    {
+      who: "Samoplátci",
+      icon: "card",
+      what: selfLine,
+      todo: "[doplnit: je potřeba žádanka od lékaře, pokud si snímek hradíte sami?]",
+      pay: "Hradíte sami",
+      kind: "self",
+    },
+  ] as AudienceItem[],
+  // Big statement under the cards; the sentence below it is clinic.hoursNotes[1].
+  weekend: "Chirurgie, ortopedie a zubní RTG i o víkendu",
+  prices: [
+    { item: "Rentgenové snímky a panoramatické snímky zubů", todo: "[doplnit: ceník pro samoplátce]" },
+  ] as PriceItem[],
+  steps: [
+    { title: "Objednejte se", text: "Na všechna vyšetření je třeba se objednat." },
+    {
+      title: "Doporučení od lékaře",
+      text: "Snímky děláme pro potřeby specialistů, praktických lékařů a stomatologů.",
+      todo: "[doplnit: co si s sebou přinést – žádanku, kartičku pojištěnce?]",
+    },
+    {
+      title: "Snímkování",
+      text: "Snímky děláme na přístroji s přímou digitalizací se zajištěním minimální dávky záření. Elevační stůl umožňuje snímkovat i pacienty s hmotností až 295 kg.",
+      todo: "[doplnit: jak dlouho snímkování trvá?]",
+    },
+    { title: "Výsledek", todo: "[doplnit: kdy a jak dostane výsledek pacient a lékař?]" },
+  ] as StepItem[],
   kinds: [
     {
       title: "Rentgenové snímky",

@@ -1,0 +1,21 @@
+---
+// "Jak … probíhá": vertical numbered steps joined by a thin line.
+import Icon from "./Icon.astro";
+import type { StepItem } from "../content/guides";
+import { u } from "../../../lib/site";
+interface Props { items: StepItem[] }
+const { items } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((s, i) => (
+    <li>
+      <span class="tl-num" aria-hidden="true">{i + 1}</span>
+      <div class="tl-body">
+        <h3>{s.title}</h3>
+        {s.text && <p>{s.text}</p>}
+        {s.todo && <p class="placeholder">{s.todo}</p>}
+        {s.link && <a class="arrow-link" href={u(s.link.href)}>{s.link.label.replace(/\s+\S+$/, " ")}<span class="nowrap">{s.link.label.split(" ").pop()} <Icon name="arrow" /></span></a>}
+      </div>
+    </li>
+  ))}
+</ol>

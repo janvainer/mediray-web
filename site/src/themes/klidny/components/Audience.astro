@@ -1,0 +1,22 @@
+---
+// "Pro koho je vyšetření a co potřebujete": one card per audience with a big
+// figure (or icon), title, what it is, what you need, and a who-pays badge.
+// kind: zp (blue) | self (green) | mixed | acute (grey). wide: spans both columns.
+import Icon from "./Icon.astro";
+import type { AudienceItem } from "../content/guides";
+interface Props { items: AudienceItem[] }
+const { items } = Astro.props;
+const payIcon: Record<string, string> = { zp: "shield", self: "card", mixed: "card", acute: "clock" };
+---
+<ul class="audience">
+  {items.map((a) => (
+    <li class:list={["aud", `aud-${a.kind}`, { "aud-wide": a.wide }]}>
+      <span class="aud-fig" aria-hidden="true">{a.fig ? a.fig : <Icon name={a.icon ?? "steth"} />}</span>
+      <h3>{a.who}</h3>
+      <p class="aud-what">{a.what}</p>
+      {a.need && <p class="aud-need">{a.need}</p>}
+      {a.todo && <p class="aud-need placeholder">{a.todo}</p>}
+      <p class="badge"><Icon name={payIcon[a.kind]} />{a.pay}</p>
+    </li>
+  ))}
+</ul>

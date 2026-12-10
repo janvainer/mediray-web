@@ -2,6 +2,8 @@
 // Service pages as patient guides. Slugs: mamocentrum | ultrazvuk | rentgen.
 // Layout: jump links under the header, then full-width bands (heading left,
 // content right) alternating white / pale sky, ending with the booking box.
+// All three follow one pattern: Pro koho a co potřebujete → Ceník →
+// Jak vyšetření probíhá / Než přijdete → Co vyšetřujeme → Objednání.
 import Page from "./layouts/Page.astro";
 import Icon from "./components/Icon.astro";
 import Band from "./components/Band.astro";
@@ -9,6 +11,9 @@ import JumpNav from "./components/JumpNav.astro";
 import BookingBox from "./components/BookingBox.astro";
 import PhoneLinks from "./components/PhoneLinks.astro";
 import Hours from "./components/Hours.astro";
+import Audience from "./components/Audience.astro";
+import PriceList from "./components/PriceList.astro";
+import Steps from "./components/Steps.astro";
 import { mamo, usg, rtg, phones } from "./content/guides";
 import { clinic } from "../../lib/content";
 import { u } from "../../lib/site";
@@ -22,16 +27,14 @@ const toc: [string, string][] =
   slug === "mamocentrum"
     ? [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["dalsi", "Další vyšetření"], ["kvalita", "Kvalita a samovyšetření"], ["objednani", "Objednání"]]
     : slug === "ultrazvuk"
-      ? [["vysetreni", "Co vyšetřujeme"], ["pred", "Než přijdete"], ["cenik", "Ceník"], ["objednani", "Objednání"]]
-      : [["snimky", "Co děláme"], ["pred", "Než přijdete"], ["doba", "Provozní doba"], ["objednani", "Objednání"]];
+      ? [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["pred", "Než přijdete"], ["vysetreni", "Co vyšetřujeme"], ["objednani", "Objednání"]]
+      : [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["snimky", "Co děláme"], ["doba", "Provozní doba"], ["objednani", "Objednání"]];
 
 // "Rakovina prsu se může objevit i u mladé ženy." becomes the big statement;
 // the rest of the sentence pair stays smaller below it.
 const [statement, ...statementRest] = mamo.youngNote.split(/(?<=\.)\s+/);
 // "Vyšetření trvá většinou 10–20 minut." → big "10–20 min" next to the sentence.
 const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
-const payIcon = { zp: "shield", self: "card", mixed: "card" } as Record<string, string>;
-const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""];
 ---
 <Page title={g.title} lead={g.intro} crumbs={crumbs} phone={kind} description={g.intro}>
   <div slot="hero" class="hero-call">
@@ -47,17 +50,7 @@ const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""
       <>
         <Band id="pro-koho" title="Pro koho je vyšetření a co potřebujete">
           <p slot="intro">{mamo.screeningNote}</p>
-          <ul class="audience">
-            {mamo.audiences.map((a) => (
-              <li class={`aud aud-${a.kind}`}>
-                <span class="aud-fig" aria-hidden="true">{a.fig ? a.fig : <Icon name="steth" />}</span>
-                <h3>{a.who}</h3>
-                <p class="aud-what">{a.what}</p>
-                {a.need && <p class="aud-need">{a.need}</p>}
-                <p class="badge"><Icon name={payIcon[a.kind]} />{a.pay}</p>
-              </li>
-            ))}
-          </ul>
+          <Audience items={mamo.audiences} />
           <div class="statement">
             <p class="statement-big">{statement}</p>
             <p>{statementRest.join(" ")}</p>
@@ -67,37 +60,16 @@ const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""
 
         <Band id="cenik" title="Ceník pro samoplátkyně">
           <p slot="intro">Pokud si vyšetření hradíte sama, nepotřebujete žádanku od lékaře.</p>
-          <dl class="price-row" aria-label="Aktuální ceník vyšetření prsu">
-            {mamo.prices.map((p) => {
-              const [num, unit] = splitPrice(p.price);
-              return (
-                <div class="price">
-                  <dt>{p.item}</dt>
-                  <dd>{num}{unit && <span class="unit"> {unit}</span>}</dd>
-                </div>
-              );
-            })}
-          </dl>
+          <PriceList items={mamo.prices} label="Aktuální ceník vyšetření prsu" />
           <p class="note">{mamo.priceNote} <a href={u("/aktualne")}>Podrobnosti v aktualitách</a>.</p>
         </Band>
 
-        <Band id="prubeh" title="Jak screeningové vyšetření probíhá" class="band-wide">
+        <Band id="prubeh" title="Jak screeningové vyšetření probíhá">
           <div class="duration">
             {durationFig && <p class="duration-fig" aria-hidden="true"><Icon name="clock" /><span>{durationFig}<small> min</small></span></p>}
             <p class="duration-text">{mamo.duration}</p>
           </div>
-          <ol slot="full" class="timeline">
-            {mamo.steps.map((s, i) => (
-              <li>
-                <span class="tl-num" aria-hidden="true">{i + 1}</span>
-                <div class="tl-body">
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  {s.link && <a class="arrow-link" href={u(s.link.href)}>{s.link.label.replace(/\s+\S+$/, " ")}<span class="nowrap">{s.link.label.split(" ").pop()} <Icon name="arrow" /></span></a>}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <Steps items={mamo.steps} />
         </Band>
 
         <Band id="dalsi" title="Další vyšetření, která provádíme">
@@ -126,6 +98,24 @@ const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""
 
     {slug === "ultrazvuk" && (
       <>
+        <Band id="pro-koho" title="Pro koho je vyšetření a co potřebujete">
+          <p slot="intro">{usg.insurersLine}</p>
+          <Audience items={usg.audiences} />
+        </Band>
+
+        <Band id="cenik" title="Ceník pro samoplátce">
+          <p slot="intro">Všechna vyšetření nabízíme také samoplátcům.</p>
+          <PriceList items={usg.prices} label="Ceník ultrazvukových vyšetření" />
+        </Band>
+
+        <Band id="pred" title="Než přijdete">
+          <ul class="checklist">
+            <li><span class="ck-icon"><Icon name="calendar" /></span><div><h3>Objednejte se</h3><p>Na všechna vyšetření je třeba se objednat.</p></div></li>
+            <li><span class="ck-icon"><Icon name="shield" /></span><div><h3>Pojištění</h3><p>Jsme smluvní zařízení pojišťoven {clinic.insurers.join(", ")}. Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu.</p></div></li>
+            <li><span class="ck-icon"><Icon name="doc" /></span><div><h3>Žádanka a příprava</h3><p class="placeholder">[doplnit: je potřeba žádanka od lékaře? Jak se připravit, např. na vyšetření břicha?]</p></div></li>
+          </ul>
+        </Band>
+
         <Band id="vysetreni" title="Co vyšetřujeme">
           <div class="groups">
             {usg.groups.map((gr) => (
@@ -142,22 +132,30 @@ const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""
             <a class="arrow-link" href={u("/o-nas/mamocentrum")}>Průvodce vyšetřením prsu <Icon name="arrow" /></a>
           </div>
         </Band>
-        <Band id="pred" title="Než přijdete">
-          <ul class="checklist">
-            <li><span class="ck-icon"><Icon name="calendar" /></span><div><h3>Objednejte se</h3><p>Na všechna vyšetření je třeba se objednat.</p></div></li>
-            <li><span class="ck-icon"><Icon name="shield" /></span><div><h3>Pojištění</h3><p>Jsme smluvní zařízení pojišťoven {clinic.insurers.join(", ")}. Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu.</p></div></li>
-            <li><span class="ck-icon"><Icon name="doc" /></span><div><h3>Žádanka a příprava</h3><p class="placeholder">[doplnit: je potřeba žádanka od lékaře? Jak se připravit, např. na vyšetření břicha?]</p></div></li>
-          </ul>
-        </Band>
-        <Band id="cenik" title="Ceník pro samoplátce">
-          <p slot="intro">Všechna vyšetření nabízíme také samoplátcům.</p>
-          <p class="placeholder">[doplnit: ceník ultrazvukových vyšetření pro samoplátce]</p>
-        </Band>
       </>
     )}
 
     {slug === "rentgen" && (
       <>
+        <Band id="pro-koho" title="Pro koho je vyšetření a co potřebujete">
+          <p slot="intro">{rtg.insurersLine}</p>
+          <Audience items={rtg.audiences} />
+          <div class="statement">
+            <p class="statement-big">{rtg.weekend}</p>
+            <p>{clinic.hoursNotes[1]}</p>
+            <p><a class="arrow-link" href="#doba">Provozní doba <Icon name="arrow" /></a></p>
+          </div>
+        </Band>
+
+        <Band id="cenik" title="Ceník pro samoplátce">
+          <p slot="intro">Všechna vyšetření nabízíme také samoplátcům.</p>
+          <PriceList items={rtg.prices} label="Ceník rentgenových snímků" />
+        </Band>
+
+        <Band id="prubeh" title="Jak vyšetření probíhá">
+          <Steps items={rtg.steps} />
+        </Band>
+
         <Band id="snimky" title="Co děláme">
           <div class="kinds">
             {rtg.kinds.map((k) => (
@@ -170,13 +168,7 @@ const splitPrice = (p: string) => p.match(/^(.*?)\s*(Kč)$/)?.slice(1) ?? [p, ""
             ))}
           </div>
         </Band>
-        <Band id="pred" title="Než přijdete">
-          <ul class="checklist">
-            <li><span class="ck-icon"><Icon name="calendar" /></span><div><h3>Objednejte se</h3><p>Na všechna vyšetření je třeba se objednat.</p></div></li>
-            <li><span class="ck-icon"><Icon name="shield" /></span><div><h3>Pojištění</h3><p>Jsme smluvní zařízení pojišťoven {clinic.insurers.join(", ")}. Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu; všechna vyšetření nabízíme i samoplátcům.</p></div></li>
-            <li><span class="ck-icon"><Icon name="doc" /></span><div><h3>Žádanka a ceník</h3><p class="placeholder">[doplnit: je potřeba žádanka? Ceník snímků pro samoplátce]</p></div></li>
-          </ul>
-        </Band>
+
         <Band id="doba" title="Provozní doba">
           <div class="hours-panel">
             <Hours />
