@@ -1,0 +1,26 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import { getNews, excerpt } from "../../lib/content";
+import { u, formatDate } from "../../lib/site";
+
+const news = await getNews();
+---
+<Page title="Aktuálně">
+  <div class="wrap">
+    <ul class="news-cards">
+      {news.map((n) => (
+        <li class="news-card">
+          <div class="news-thumb">
+            {n.data.image ? <img src={u(n.data.image)} alt="" loading="lazy" /> : <span class="news-thumb-mark" aria-hidden="true"></span>}
+          </div>
+          <div class="news-text">
+            <h2><a href={u(`/aktualne/${n.id}`)}>{n.data.title}</a></h2>
+            <p>{excerpt(n)}</p>
+            <span class="more" aria-hidden="true">Číst dále <Icon name="arrow" /></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>

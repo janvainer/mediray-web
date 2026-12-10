@@ -1,0 +1,57 @@
+---
+import logo from "../assets/logo.svg";
+import Icon from "./Icon.astro";
+import { guideNav, clinicNav } from "./nav";
+import { phones, paths } from "../content/guides";
+import { u, tel, localPath } from "../../../lib/site";
+
+const path = localPath(Astro.url.pathname);
+const isCurrent = (href: string) => path === href || (href !== "/o-nas" && path.startsWith(href + "/"));
+const cur = (href: string) => (isCurrent(href) ? "page" : undefined);
+---
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="logo" href={u("/")} aria-label="Mediray – úvodní stránka"><img src={logo.src} alt="mediray" width="240" height="113" /></a>
+
+    <nav class="main-nav" aria-label="Hlavní navigace">
+      <ul class="nav-guides">
+        {guideNav.map((n) => <li><a href={u(n.href)} aria-current={cur(n.href)}>{n.label}</a></li>)}
+      </ul>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <ul class="nav-clinic">
+        {clinicNav.map((n) => <li><a href={u(n.href)} aria-current={cur(n.href)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn-primary header-cta" href={u("/objednat")}><Icon name="calendar" />Objednat online</a>
+
+    <details class="mobile-menu">
+      <summary class="menu-btn">
+        <span class="when-closed"><Icon name="menu" /></span><span class="when-open"><Icon name="close" /></span>
+        <span class="menu-label">Menu</span>
+      </summary>
+      <nav class="mobile-panel" aria-label="Mobilní navigace">
+        <a class="btn btn-primary panel-online" href={u("/objednat")}><Icon name="calendar" />Objednat se online na preventivní vyšetření prsu</a>
+        <p class="panel-label">Na jaké vyšetření jdete?</p>
+        <ul class="panel-paths">
+          {paths.map((p) => (
+            <li>
+              <a href={u(p.href)} aria-current={cur(p.href)}><span>{p.title}</span><Icon name="arrow" /></a>
+            </li>
+          ))}
+        </ul>
+        <ul class="panel-links">
+          <li><a href={u("/")} aria-current={path === "/" ? "page" : undefined}>Úvod</a></li>
+          {clinicNav.map((n) => <li><a href={u(n.href)} aria-current={cur(n.href)}>{n.label}</a></li>)}
+        </ul>
+        <div class="panel-phones">
+          {(["breast", "other"] as const).map((k) => (
+            <div>
+              <p><strong>{phones[k].title}</strong> <span>{phones[k].hint}</span></p>
+              {phones[k].numbers.map((n) => <a class="phone-link" href={tel(n)}><Icon name="phone" /><span>{n}</span></a>)}
+            </div>
+          ))}
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

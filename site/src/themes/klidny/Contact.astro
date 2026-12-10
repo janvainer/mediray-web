@@ -1,0 +1,51 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import Hours from "./components/Hours.astro";
+import PhoneLinks from "./components/PhoneLinks.astro";
+import { phones } from "./content/guides";
+import { clinic } from "../../lib/content";
+
+// Google Maps embed (no API key): the address goes base64-encoded into the
+// "pb" parameter, the same form Google's own share → embed produces.
+const address = `${clinic.address.street}, ${clinic.address.city}`;
+const mapSrc = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1z${Buffer.from(address).toString("base64url")}!6i16!3m1!1scs!5m1!1scs`;
+---
+<Page title="Kontakt" lead="Na všechna vyšetření je třeba se objednat. Zavolejte na linku podle toho, na jaké vyšetření jdete.">
+  <div class="wrap">
+    <section id="objednani" class="lines" aria-labelledby="objednani-h">
+      <h2 id="objednani-h" class="visually-hidden">Objednání:</h2>
+      {(["breast", "other"] as const).map((k) => (
+        <div class="line">
+          <h3>{phones[k].title}<small>{phones[k].hint}</small></h3>
+          <PhoneLinks kind={k} size="lg" />
+        </div>
+      ))}
+    </section>
+
+    <div class="contact-grid">
+      <section aria-labelledby="adresa-h">
+        <h2 id="adresa-h">{clinic.name}</h2>
+        <p><strong>{clinic.address.street}<br />{clinic.address.city}</strong></p>
+        <p>{clinic.address.note}</p>
+        <p class="small muted">GPS: {clinic.gps.lat}, {clinic.gps.lng}</p>
+        <p><a class="arrow-link" href={clinic.mapUrl}>zobrazit na Google maps <Icon name="ext" /></a></p>
+      </section>
+      <section aria-labelledby="doba-h">
+        <h2 id="doba-h">Provozní doba</h2>
+        <Hours notes />
+      </section>
+      <section aria-labelledby="dalsi-h">
+        <h2 id="dalsi-h">E-mail a fax</h2>
+        <p>Email: <a href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
+        <p>Fax: {clinic.fax}</p>
+        <h2 class="mt">Parkování zdarma</h2>
+        <p>Na parkovišti přímo vedle polikliniky. Kupon od obsluhy parkoviště vám potvrdíme na recepci.</p>
+      </section>
+    </div>
+
+    <iframe class="map" title="Mapa – Mediray, Denisovo nábřeží 4, Plzeň" loading="lazy"
+      src={mapSrc}
+      referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</Page>

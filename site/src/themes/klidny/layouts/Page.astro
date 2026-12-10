@@ -1,0 +1,36 @@
+---
+import Base from "./Base.astro";
+import type { PhoneKind } from "../content/guides";
+import { u } from "../../../lib/site";
+
+interface Crumb { href: string; label: string }
+// `plain`: small title, no breadcrumbs, no hero band (used by /objednat).
+interface Props { title: string; lead?: string; crumbs?: Crumb[]; description?: string; phone?: PhoneKind; wide?: boolean; plain?: boolean }
+const { title, lead, crumbs = [], description, phone, wide = false, plain = false } = Astro.props;
+---
+<Base title={title} description={description ?? lead} phone={phone}>
+  <section class:list={["page-hero", { "page-hero-plain": plain }]}>
+    <div class="wrap">
+      {!plain && (
+        <nav class="breadcrumbs" aria-label="Drobečková navigace">
+          <ol>
+            <li><a href={u("/")}>Úvod</a></li>
+            {crumbs.map((c) => <li><a href={u(c.href)}>{c.label}</a></li>)}
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+      )}
+      <div class="page-hero-row">
+        <div class="page-hero-copy">
+          <h1>{title}</h1>
+          {lead && <p class="lead">{lead}</p>}
+          <slot name="hero" />
+        </div>
+        <slot name="hero-side" />
+      </div>
+    </div>
+  </section>
+  <div class:list={["page-body", { wide, "page-body-plain": plain }]}>
+    <slot />
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+import { u } from "../../../lib/site";
+import { clinic } from "../../../lib/content";
+---
+<ul class="team">
+  {clinic.doctors.map((d) => (
+    <li>
+      <img src={u(d.photo)} alt="" width="190" height="190" />
+      <strong>{d.name}</strong>
+      {d.role && <span>{d.role}</span>}
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,14 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import { paths } from "./content/guides";
+import { u } from "../../lib/site";
+---
+<Page title="Stránka nenalezena">
+  <div class="wrap narrow">
+    <p class="lead-ish">Tato stránka neexistuje. Pokračujte prosím na <a href={u("/")}>úvodní stránku</a>, nebo vyberte vyšetření:</p>
+    <ul class="about-paths-list">
+      {paths.map((p) => <li><a class="arrow-link" href={u(p.href)}>{p.title} <Icon name="arrow" /></a></li>)}
+    </ul>
+  </div>
+</Page>

@@ -1,0 +1,54 @@
+---
+// The screening questionnaire (dotaznik.md) as a clean, printable checklist.
+// It is shown for information only – the clinic fills it in with the patient.
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import { questionnaire as q } from "./content/guides";
+import { u } from "../../lib/site";
+---
+<Page title={q.title} crumbs={[{ href: "/o-nas/mamocentrum", label: "Vyšetření prsu" }]}
+  lead="Dotazník je součástí preventivního vyšetření prsu. S vyplněním části o zdravotní historii vám pomohou naše radiologické asistentky. Tady si ho můžete prohlédnout předem."
+  phone="breast">
+  <div class="wrap">
+    <div class="q-tools">
+      <button type="button" class="btn btn-outline" data-print><Icon name="print" />Vytisknout dotazník</button>
+      <a class="arrow-link" href={u("/o-nas/mamocentrum#prubeh")}>Jak vyšetření probíhá <Icon name="arrow" /></a>
+    </div>
+
+    <article class="qsheet">
+      <header class="q-head">
+        <p class="q-kicker">{q.sub}</p>
+        <h2>{q.heading}</h2>
+        <div class="q-fields">
+          <div class="q-field"><span>Jméno, příjmení</span><i></i></div>
+          <div class="q-field q-field-short"><span>Datum narození</span><i></i></div>
+        </div>
+        <p class="small muted q-note">Součástí dotazníku je také vaše adresa a telefonní číslo.</p>
+      </header>
+
+      <ol class="q-list">
+        {q.questions.map((item) => (
+          <li class="q-item">
+            <p class="q-q">{item.q}</p>
+            {item.options && <ul class="q-opts">{item.options.map((o) => <li><span class="box" aria-hidden="true"></span>{o}</li>)}</ul>}
+            {item.blank && <span class="q-blank" aria-hidden="true"></span>}
+            {item.follow && (
+              <ul class="q-follow">
+                {item.follow.map((f) => (
+                  <li>
+                    <p>{f.q}</p>
+                    {f.options && <ul class="q-opts">{f.options.map((o) => <li><span class="box" aria-hidden="true"></span>{o}</li>)}</ul>}
+                    {f.blank && <span class="q-blank" aria-hidden="true"></span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </article>
+  </div>
+  <script>
+    document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+  </script>
+</Page>

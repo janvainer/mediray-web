@@ -1,0 +1,14 @@
+---
+// Big tappable phone number(s) for one booking line.
+import Icon from "./Icon.astro";
+import { phones, type PhoneKind } from "../content/guides";
+import { tel } from "../../../lib/site";
+interface Props { kind: PhoneKind; size?: "lg" | "md" }
+const { kind, size = "md" } = Astro.props;
+const p = phones[kind];
+---
+<div class:list={["phone-links", `phone-${size}`]}>
+  {p.numbers.map((n) => (
+    <a class="phone-link" href={tel(n)}><Icon name="phone" /><span>{n}</span></a>
+  ))}
+</div>

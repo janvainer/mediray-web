@@ -1,0 +1,18 @@
+---
+// "Objednání" box for a guide: the right booking line and the way to book.
+// Full variant: the one navy element on a service page. Compact: plain, for asides.
+import Icon from "./Icon.astro";
+import PhoneLinks from "./PhoneLinks.astro";
+import { phones, type PhoneKind } from "../content/guides";
+import { u } from "../../../lib/site";
+interface Props { kind: PhoneKind; id?: string; compact?: boolean }
+const { kind, id, compact = false } = Astro.props;
+const p = phones[kind];
+---
+<section class:list={["booking", { "booking-compact": compact }]} id={id} aria-labelledby={`${id ?? "booking"}-h`}>
+  <h2 id={`${id ?? "booking"}-h`} class="booking-title">{p.title}<small>{p.hint}</small></h2>
+  <PhoneLinks kind={kind} size={compact ? "md" : "lg"} />
+  {kind === "breast" && <p class="booking-online"><a class="arrow-link" href={u("/objednat")}>Objednat se online na preventivní vyšetření <Icon name="arrow" /></a></p>}
+  <p class="booking-note">Na všechna vyšetření je třeba se objednat.</p>
+  <p class="booking-link"><a href={u("/kontakt")}>Provozní doba a kontakt</a></p>
+</section>

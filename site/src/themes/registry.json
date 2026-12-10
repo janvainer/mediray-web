@@ -32,6 +32,13 @@
       "name": "Průvodce + objednání",
       "base": "/navrh/objednani/",
       "about": "Průvodce doplněný o online objednávání na preventivní vyšetření prsu (mamograf, ultrazvuk) v pěti krocích. Prototyp: termíny jsou smyšlené a nic se neodesílá."
+    },
+    {
+      "id": "klidny",
+      "tier": 3,
+      "name": "Průvodce – klidný",
+      "base": "/navrh/klidny/",
+      "about": "Stejný obsah a objednávání jako „Průvodce + objednání“, ale klidnější: méně rámečků a stínů, telefony na jednom místě, jednodušší karty a formulář."
     }
   ]
 }

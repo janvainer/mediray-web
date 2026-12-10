@@ -1,0 +1,63 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import Team from "./components/Team.astro";
+import { facts, paths } from "./content/guides";
+import { clinic, getPage } from "../../lib/content";
+import { u } from "../../lib/site";
+
+const page = await getPage("o-nas");
+const staff = clinic.staffGroups;
+---
+<Page title={page.title} lead={page.lead}>
+  <div slot="hero-side" class="hero-photo"><img src={u("/images/galerie-09.jpg")} alt="" width="640" height="480" /></div>
+  <section class="section-tight">
+    <div class="wrap">
+      <h2 class="visually-hidden">Kvalita a akreditace</h2>
+      <ul class="facts">
+        {facts.map((f) => <li><strong>{f.big}</strong><span>{f.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap about-grid">
+      <div class="prose">
+        <h2>Čas pro vás</h2>
+        <p>Všichni naši lékaři rádi poskytnou všem dostatek času nejen v průběhu vyšetření, ale také pro zodpovězení vašich otázek.</p>
+        <h2>Pojišťovny a samoplátci</h2>
+        <p>Jsme smluvní zdravotnické zařízení pojišťoven: {clinic.insurers.join(", ")}.</p>
+        <p>Akutní vyšetření ale poskytujeme všem klientům bez ohledu na jejich zdravotní pojišťovnu. Všechna prováděná vyšetření také nabízíme samoplátcům – viz <a href={u("/o-nas/mamocentrum#cenik")}>ceník nejběžnějších vyšetření</a>.</p>
+      </div>
+      <nav class="about-paths" aria-labelledby="about-paths-h">
+        <h2 id="about-paths-h">Naše vyšetření</h2>
+        <ul>
+          {paths.map((p) => (
+            <li><a href={u(p.href)}><span><strong>{p.title}</strong><small>{p.sub}</small></span><Icon name="arrow" /></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section section-rule" aria-labelledby="tym-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tym-h">Lékaři</h2>
+        <p>Všichni lékaři mají vzdělání odpovídající druhé atestaci v oboru. Zúčastňují se kongresů, sympozií a kurzů u nás i v zahraničí.</p>
+      </div>
+      <Team />
+      <div class="staff">
+        {staff.find((s) => s.photo) && <img class="staff-photo" src={u(staff.find((s) => s.photo)!.photo!)} alt="Naše radiologické asistentky" loading="lazy" width="2000" height="1333" />}
+        <div class="staff-lists">
+          {staff.map((s) => (
+            <div>
+              <h3>{s.title}</h3>
+              <ul>{s.people.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Page>

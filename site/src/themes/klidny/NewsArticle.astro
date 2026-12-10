@@ -1,0 +1,23 @@
+---
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import BookingBox from "./components/BookingBox.astro";
+import { renderNews, type NewsEntry } from "../../lib/content";
+import { u, formatDate } from "../../lib/site";
+
+const { entry } = Astro.props as { entry: NewsEntry };
+const Content = await renderNews(entry);
+---
+<Page title={entry.data.title} crumbs={[{ href: "/aktualne", label: "Aktuálně" }]}>
+  <div class="wrap article-grid">
+    <article class="prose article">
+      {entry.data.image && <img class="article-image" src={u(entry.data.image)} alt="" />}
+      <Content />
+      <p><a class="arrow-link back" href={u("/aktualne")}><Icon name="back" /> Zpět na aktuality</a></p>
+    </article>
+    <aside class="article-aside" aria-label="Objednání">
+      <BookingBox kind="breast" compact id="obj-prsa" />
+      <BookingBox kind="other" compact id="obj-ostatni" />
+    </aside>
+  </div>
+</Page>
