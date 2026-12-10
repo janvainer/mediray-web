@@ -24,7 +24,7 @@ const news = (await getNews()).slice(0, 3);
             <div class="phone-links">{phones[k].numbers.map((n) => <a class="phone-link" href={tel(n)}><Icon name="phone" /><span>{n}</span></a>)}</div>
           </div>
         ))}
-        <a class="arrow-link hero-online" href={u("/objednat")}>Objednat se online na preventivní vyšetření prsu <Icon name="arrow" /></a>
+        <a class="btn btn-primary hero-online" href={u("/objednat")}><Icon name="calendar" />Objednat se online na preventivní vyšetření prsu</a>
       </aside>
     </div>
   </section>
@@ -50,25 +50,35 @@ const news = (await getNews()).slice(0, 3);
     <div class="wrap">
       <h2 id="prakticke-h">Kde nás najdete a kdy máme otevřeno</h2>
       <div class="practical-grid">
-        <div>
-          <h3>Provozní doba</h3>
+        <div class="pr-hours">
+          <h3><Icon name="clock" />Provozní doba</h3>
           <Hours notes />
         </div>
-        <div>
-          <h3>Adresa</h3>
-          <p><strong>{clinic.address.street}<br />{clinic.address.city}</strong></p>
-          <p>{clinic.address.note}</p>
-          <p><a href={u("/kontakt")}>Mapa a kontakty</a></p>
-        </div>
-        <div>
-          <h3>Parkování zdarma</h3>
-          <p>Na parkovišti přímo vedle polikliniky. Obsluha parkoviště vám vydá kupon – necháte si ho potvrdit u nás na recepci.</p>
-        </div>
-        <div>
-          <h3>Pojišťovny</h3>
-          <p>Jsme smluvní zařízení pojišťoven: {clinic.insurers.join(", ")}.</p>
-          <p class="small muted">Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu. Všechna vyšetření nabízíme i samoplátcům.</p>
-        </div>
+        <ul class="pr-info">
+          <li>
+            <span class="pr-icon"><Icon name="pin" /></span>
+            <div>
+              <h3>Adresa</h3>
+              <p><strong>{clinic.address.street}, {clinic.address.city}</strong><br />{clinic.address.note}</p>
+              <a class="btn btn-outline btn-sm" href={u("/kontakt")}><Icon name="pin" />Mapa a kontakty</a>
+            </div>
+          </li>
+          <li>
+            <span class="pr-icon"><Icon name="car" /></span>
+            <div>
+              <h3>Parkování zdarma</h3>
+              <p>Na parkovišti přímo vedle polikliniky. Obsluha parkoviště vám vydá kupon – necháte si ho potvrdit u nás na recepci.</p>
+            </div>
+          </li>
+          <li>
+            <span class="pr-icon"><Icon name="card" /></span>
+            <div>
+              <h3>Pojišťovny</h3>
+              <ul class="chips">{clinic.insurers.map((i) => <li>{i}</li>)}</ul>
+              <p class="small muted">Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu. Všechna vyšetření nabízíme i samoplátcům.</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>

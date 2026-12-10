@@ -704,3 +704,34 @@ details[open] > summary .acc-icon::after { transform: translate(-50%, -50%) rota
   .page-body { padding: 0; }
   .q-item { padding-block: .6rem; }
 }
+
+/* =====================================================================
+   Middle ground: structure where it helps scanning (home page)
+   ===================================================================== */
+.btn-sm { min-height: 2.75rem; padding: .45rem 1rem; font-size: .98rem; }
+.btn-sm .icon { width: 1.05em; height: 1.05em; }
+
+/* phone box next to the hero heading: a soft panel, not a bare column */
+.hero-phones { border-left: 0; padding: 1.4rem 1.5rem 1.5rem; background: var(--sky); border-radius: var(--r); }
+.hero-online { width: 100%; margin-top: 1rem; text-align: center; }
+@media (max-width: 960px) { .hero-phones { border-top: 0; padding: 1.25rem 1.25rem 1.35rem; } }
+
+/* contact section: hours panel + three icon rows */
+.practical-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.pr-hours { background: var(--sky); border-radius: var(--r); padding: 1.5rem 1.6rem; }
+.pr-hours h3, .pr-info h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; margin: 0 0 .75rem; }
+.pr-hours h3 .icon { color: var(--blue-ink); width: 1.3rem; height: 1.3rem; }
+.pr-info { list-style: none; margin: 0; padding: 0; display: grid; }
+.pr-info > li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1.1rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+.pr-info > li:first-child { border-top: 0; padding-top: .25rem; }
+.pr-info > li:last-child { padding-bottom: 0; }
+.pr-info h3 { margin-bottom: .4rem; }
+.pr-info p { margin: 0 0 .75rem; font-size: 1rem; color: var(--ink-2); }
+.pr-info p:last-child { margin-bottom: 0; }
+.pr-info p strong { color: var(--navy); }
+.pr-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--blue-50); color: var(--blue-ink); }
+.pr-icon .icon { width: 1.3rem; height: 1.3rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .15rem 0 .75rem; padding: 0; }
+.chips li { padding: .25rem .7rem; border-radius: 999px; background: var(--blue-50); color: var(--navy); font-weight: 650; font-size: .92rem; }
+@media (max-width: 900px) { .practical-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .pr-info > li { grid-template-columns: 1fr; gap: .6rem; } .pr-icon { width: 2.4rem; height: 2.4rem; } }
