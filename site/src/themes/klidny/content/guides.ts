@@ -77,10 +77,12 @@ export const mamo = {
   eyebrow: "Mamocentrum",
   intro:
     "Mamografie a ultrazvuk prsu na moderních digitálních přístrojích – se špičkovou kvalitou zobrazení a sníženou radiační zátěží. Rakovinu prsu je nutné zachytit co nejdříve; pak je snáze léčitelná a má dobrou prognózu.",
-  // "Pro koho je vyšetření a co potřebujete"
+  // "Pro koho je vyšetření a co potřebujete". `fig`: the big key figure shown
+  // above each item, taken from its own title (empty = icon instead).
   audiences: [
     {
       who: "Ženy od 45 let",
+      fig: "45+",
       what: "Screeningová (preventivní) mamografie jednou za 2 roky",
       pay: "Hradí pojišťovna",
       need: "Žádanka od praktického lékaře nebo gynekologa",
@@ -88,6 +90,7 @@ export const mamo = {
     },
     {
       who: "Ženy i muži s potížemi s prsy",
+      fig: "",
       what: "Diagnostická mamografie a ultrazvuk – v jakémkoli věku",
       pay: "Hradí pojišťovna",
       need: "Žádanka od lékaře (gynekolog, praktický lékař, případně chirurg)",
@@ -95,6 +98,7 @@ export const mamo = {
     },
     {
       who: "Ženy ve věku 40–44 let",
+      fig: "40–44",
       what: "Preventivní mamografie",
       pay: "Hradíte sama",
       need: "Žádanka není potřeba. Většina pojišťoven na vyšetření přispívá.",
@@ -102,6 +106,7 @@ export const mamo = {
     },
     {
       who: "Mladší ženy, zhruba od 35 let",
+      fig: "35+",
       what: "Preventivní ultrazvuk prsu – pro jistotu, že jste zdravá",
       pay: "Hradíte sama",
       need: "Žádanka není potřeba",
@@ -109,6 +114,7 @@ export const mamo = {
     },
     {
       who: "Ženy na hormonální léčbě v menopauze (HST, HRT)",
+      fig: "HST",
       what: "Mamografie je vhodná každý rok",
       pay: "Každý druhý rok hradíte sama",
       need: "",

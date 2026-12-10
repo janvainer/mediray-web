@@ -1,0 +1,18 @@
+---
+// One content section as a full-width band: heading (+ short intro) in the
+// left third, content in the right two thirds; stacks on small screens.
+// Bands alternate white / pale sky inside a `.bands` wrapper.
+// slot "intro": text under the heading; slot "full": a row spanning the full width.
+interface Props { id: string; title: string; class?: string }
+const { id, title, class: cls } = Astro.props;
+---
+<section class:list={["band", cls]} id={id} aria-labelledby={`${id}-h`}>
+  <div class="wrap band-grid">
+    <div class="band-head">
+      <h2 id={`${id}-h`}>{title}</h2>
+      <slot name="intro" />
+    </div>
+    <div class="band-body"><slot /></div>
+    {Astro.slots.has("full") && <div class="band-full"><slot name="full" /></div>}
+  </div>
+</section>
