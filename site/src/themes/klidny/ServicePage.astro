@@ -28,7 +28,7 @@ const toc: [string, string][] =
     ? [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["dalsi", "Další vyšetření"], ["kvalita", "Kvalita a samovyšetření"], ["objednani", "Objednání"]]
     : slug === "ultrazvuk"
       ? [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["pred", "Než přijdete"], ["vysetreni", "Co vyšetřujeme"], ["objednani", "Objednání"]]
-      : [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["snimky", "Co děláme"], ["doba", "Provozní doba"], ["objednani", "Objednání"]];
+      : [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["snimky", "Co děláme"], ["objednani", "Objednání"]];
 
 // "Rakovina prsu se může objevit i u mladé ženy." becomes the big statement;
 // the rest of the sentence pair stays smaller below it.
@@ -137,12 +137,11 @@ const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
     {slug === "rentgen" && (
       <>
         <Band id="pro-koho" title="Pro koho je vyšetření a co potřebujete">
-          <p slot="intro">{rtg.insurersLine}</p>
           <Audience items={rtg.audiences} />
           <div class="statement">
             <p class="statement-big">{rtg.weekend}</p>
             <p>{clinic.hoursNotes[1]}</p>
-            <p><a class="arrow-link" href="#doba">Provozní doba <Icon name="arrow" /></a></p>
+            <p><a class="arrow-link" href={u("/kontakt")}>Provozní doba a kontakt <Icon name="arrow" /></a></p>
           </div>
         </Band>
 
@@ -156,24 +155,19 @@ const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
         </Band>
 
         <Band id="snimky" title="Co děláme">
-          <div class="kinds">
+          <div class="accordion">
             {rtg.kinds.map((k) => (
-              <article class="kind">
-                <div class="kind-media"><img src={u(k.image)} alt="" loading="lazy" /></div>
-                <h3>{k.title}</h3>
-                <p>{k.text}</p>
-                <p class="note">{k.detail}</p>
-              </article>
+              <details>
+                <summary><span>{k.title}</span><span class="acc-icon" aria-hidden="true"></span></summary>
+                <div class="acc-body acc-media">
+                  <img src={u(k.image)} alt="" />
+                  <div><p>{k.text}</p><p>{k.detail}</p></div>
+                </div>
+              </details>
             ))}
           </div>
         </Band>
 
-        <Band id="doba" title="Provozní doba">
-          <div class="hours-panel">
-            <Hours />
-            <p class="note">{clinic.hoursNotes[1]}</p>
-          </div>
-        </Band>
       </>
     )}
 

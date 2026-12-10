@@ -903,3 +903,8 @@ html:has(.jump) { scroll-padding-top: calc(var(--header-h) + var(--jump-h)); }
   .band-head { position: static !important; }
 }
 .nowrap { white-space: nowrap; }
+
+/* accordion item with a photo (Rentgen "Co děláme") */
+.acc-media { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.acc-media img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: var(--r-sm); border: 1px solid var(--line); }
+@media (max-width: 520px) { .acc-media { grid-template-columns: minmax(0, 1fr); } .acc-media img { max-width: 14rem; } }

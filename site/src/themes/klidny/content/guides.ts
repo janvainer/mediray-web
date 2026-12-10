@@ -286,7 +286,6 @@ export const usg = {
   ] as AudienceItem[],
   prices: [
     { item: "Ultrazvuková vyšetření (břicho, ledviny, měkké tkáně, štítná žláza, cévy)", todo: "[doplnit: ceník pro samoplátce]" },
-    { item: "Ultrazvuk prsů a spádových uzlin", price: "1 000 Kč", link: { href: "/o-nas/mamocentrum#cenik", label: "Ceník vyšetření prsu" } },
   ] as PriceItem[],
   breastNote:
     "Ultrazvuk prsů včetně spádových uzlin má být prováděn výhradně v mamocentru, kde jsou dostupné i ostatní metody a je zajištěna kvalita. Objednáte ho na lince pro vyšetření prsu.",

@@ -113,3 +113,8 @@ Same content rules as above. New or changed copy in this theme:
 - **New placeholders** (questions for the clinic):
   - Ultrazvuk: is a referral needed for insured patients, and for self-payers? Self-pay price list.
   - Rentgen: is a referral needed (RTG from a doctor, OPG from a dentist, self-payers)? Self-pay price list. What to bring. How long imaging takes. When and how the patient and the doctor get the result.
+- **Consistency pass**:
+  - Ultrazvuk and Rentgen no longer show the insurers line under "Pro koho"; it stays in the Ultrazvuk "Než přijdete" section.
+  - "Co vyšetřujeme" (Ultrazvuk) and "Co děláme" (Rentgen) use the same expandable list as "Další vyšetření"; the device photos sit inside the items.
+  - Rentgen has no separate opening-hours section. The weekend hours for surgery, orthopaedics and dental X-ray appear once, in "Pro koho". **Ask the clinic** whether these weekend hours (7:15–18:30) are still valid.
+  - Breast ultrasound is priced only on the breast page; Ultrazvuk keeps a short pointer to it.
