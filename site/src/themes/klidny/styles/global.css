@@ -913,3 +913,12 @@ html:has(.jump) { scroll-padding-top: calc(var(--header-h) + var(--jump-h)); }
 .acc-media .acc-lead { margin: .1rem 0 .6rem; padding: 0; border: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.45; color: var(--navy); }
 .acc-media .acc-detail { margin: 0; padding: 0; border: 0; font-size: .98rem; line-height: 1.6; color: var(--ink-2); }
 @media (max-width: 560px) { .acc-media { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .acc-fig { max-width: 18rem; } }
+
+/* fact rows next to the photo */
+.acc-specs { margin: 0; display: grid; }
+.acc-specs > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.acc-specs > div:first-child { border-top: 0; padding-top: 0; }
+.acc-specs dt { font-size: .92rem; font-weight: 600; color: var(--muted); }
+.acc-specs dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.acc-specs > div:first-child dd { font-weight: 600; color: var(--navy); }
+@media (max-width: 560px) { .acc-specs > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }

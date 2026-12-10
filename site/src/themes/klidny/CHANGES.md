@@ -118,3 +118,4 @@ Same content rules as above. New or changed copy in this theme:
   - "Co vyšetřujeme" (Ultrazvuk) and "Co děláme" (Rentgen) use the same expandable list as "Další vyšetření"; the device photos sit inside the items.
   - Rentgen has no separate opening-hours section. The weekend hours for surgery, orthopaedics and dental X-ray appear once, in "Pro koho". **Ask the clinic** whether these weekend hours (7:15–18:30) are still valid.
   - Breast ultrasound is priced only on the breast page; Ultrazvuk keeps a short pointer to it.
+- **Rentgen "Co děláme"**: the text of each item is restructured into fact rows (Pro koho, Přístroj, Detektor, Elevační stůl / Snímky, Přístroje). The facts come from the rentgen page and the news items. Uses a trimmed copy of the X-ray photo (`pausch-covator-orez.jpg`).

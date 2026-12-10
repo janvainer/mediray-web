@@ -358,7 +358,13 @@ export const rtg = {
     {
       title: "Rentgenové snímky",
       text: "Pro specialisty a praktické lékaře z budovy polikliniky i mimo ni.",
-      image: "/images/pausch-covator.jpg",
+      image: "/images/pausch-covator-orez.jpg",
+      specs: [
+        ["Pro koho", "pacienty specialistů a praktických lékařů z budovy polikliniky i mimo ni"],
+        ["Přístroj", "PAUSCH Medical COVATOR, od února 2018"],
+        ["Detektor", "digitální Canon CXDI-402C Wireless, od prosince 2021"],
+        ["Elevační stůl", "snímkujeme i pacienty s hmotností až 295 kg"],
+      ] as [string, string][],
       detail:
         "Od února 2018 máme rentgen PAUSCH Medical COVATOR s elevačním stolem – umožňuje snímkovat i pacienty s hmotností až 295 kg. V prosinci 2021 přibyl nový digitální detektor Canon CXDI-402C Wireless.",
     },
@@ -366,6 +372,11 @@ export const rtg = {
       title: "Zubní rentgen (panoramatické snímky)",
       text: "Pro stomatology děláme panoramatické snímky zubů na digitálním přístroji.",
       image: "/images/planmeca-s2.jpg",
+      specs: [
+        ["Pro koho", "pacienty stomatologů"],
+        ["Snímky", "panoramatické snímky zubů (OPG), digitálně"],
+        ["Přístroje", "Planmeca Proline XC a nový Planmeca ProMax S2"],
+      ] as [string, string][],
       detail: "Přístroje Planmeca – Proline XC a nový panoramatický rentgen Planmeca ProMax S2.",
     },
   ],
