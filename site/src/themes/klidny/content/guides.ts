@@ -8,7 +8,7 @@ export type PhoneKind = "breast" | "other";
 
 /** One "Pro koho" card. `fig`: big key figure (else `icon`, default steth). `todo`: visible [doplnit] line. */
 export type AudienceItem = {
-  who: string; fig?: string; icon?: string; what: string; need?: string; todo?: string;
+  who: string; fig?: string; icon?: string; what: string; need?: string; todo?: string; points?: string[];
   pay: string; kind: "zp" | "self" | "mixed" | "acute"; wide?: boolean;
 };
 /** One price-list row; without `price` the `todo` placeholder shows instead. */
@@ -97,6 +97,7 @@ export const mamo = {
   audiences: [
     {
       who: "Ženy od 45 let",
+      points: ["Screeningová (preventivní) mamografie","Jednou za 2 roky","Žádanka od praktického lékaře nebo gynekologa"],
       fig: "45+",
       what: "Screeningová (preventivní) mamografie jednou za 2 roky",
       pay: "Hradí pojišťovna",
@@ -105,6 +106,7 @@ export const mamo = {
     },
     {
       who: "Ženy i muži s potížemi s prsy",
+      points: ["Diagnostická mamografie a ultrazvuk","V jakémkoli věku","Žádanka od lékaře (gynekolog, praktik, chirurg)"],
       fig: "",
       what: "Diagnostická mamografie a ultrazvuk – v jakémkoli věku",
       pay: "Hradí pojišťovna",
@@ -113,6 +115,7 @@ export const mamo = {
     },
     {
       who: "Ženy ve věku 40–44 let",
+      points: ["Preventivní mamografie","Bez žádanky","Většina pojišťoven přispívá"],
       fig: "40–44",
       what: "Preventivní mamografie",
       pay: "Hradíte sama",
@@ -121,6 +124,7 @@ export const mamo = {
     },
     {
       who: "Mladší ženy, zhruba od 35 let",
+      points: ["Preventivní ultrazvuk prsu","Pro jistotu, že jste zdravá","Bez žádanky"],
       fig: "35+",
       what: "Preventivní ultrazvuk prsu – pro jistotu, že jste zdravá",
       pay: "Hradíte sama",
@@ -129,6 +133,7 @@ export const mamo = {
     },
     {
       who: "Ženy na hormonální léčbě v menopauze (HST, HRT)",
+      points: ["Mamografie každý rok"],
       fig: "HST",
       what: "Mamografie je vhodná každý rok",
       pay: "Každý druhý rok hradíte sama",
@@ -261,6 +266,7 @@ export const usg = {
   audiences: [
     {
       who: "Pojištěnci smluvních pojišťoven",
+      points: ["Břicho, ledviny a močové cesty","Měkké tkáně, štítná žláza, cévy"],
       icon: "shield",
       what: "Ultrazvuk břicha, ledvin a močových cest, měkkých tkání, štítné žlázy i cév",
       todo: "[doplnit: je potřeba žádanka od lékaře?]",
@@ -269,6 +275,7 @@ export const usg = {
     },
     {
       who: "Akutní vyšetření",
+      points: ["Pro všechny pacienty","Bez ohledu na pojišťovnu"],
       icon: "clock",
       what: acuteLine,
       pay: "Bez ohledu na pojišťovnu",
@@ -276,6 +283,7 @@ export const usg = {
     },
     {
       who: "Samoplátci",
+      points: ["Všechna vyšetření i pro samoplátce"],
       icon: "card",
       what: selfLine,
       todo: "[doplnit: je potřeba žádanka od lékaře, pokud si vyšetření hradíte sami?]",
@@ -303,6 +311,7 @@ export const rtg = {
   audiences: [
     {
       who: "Pacienti specialistů a praktických lékařů",
+      points: ["Rentgenové (skiagrafické) snímky","Pro pacienty z polikliniky i odjinud","Posílá vás váš lékař"],
       fig: "RTG",
       what: "Rentgenové (skiagrafické) snímky pro potřeby lékařů z budovy polikliniky i mimo ni",
       need: "Na vyšetření vás posílá váš lékař.",
@@ -312,6 +321,7 @@ export const rtg = {
     },
     {
       who: "Pacienti stomatologů",
+      points: ["Panoramatické snímky zubů (OPG)","Posílá vás váš zubní lékař"],
       fig: "OPG",
       what: "Panoramatické snímky zubů pro potřeby stomatologů",
       need: "Na vyšetření vás posílá váš zubní lékař.",
@@ -321,6 +331,7 @@ export const rtg = {
     },
     {
       who: "Akutní vyšetření",
+      points: ["Pro všechny pacienty","Bez ohledu na pojišťovnu"],
       icon: "clock",
       what: acuteLine,
       pay: "Bez ohledu na pojišťovnu",
@@ -328,6 +339,7 @@ export const rtg = {
     },
     {
       who: "Samoplátci",
+      points: ["Všechna vyšetření i pro samoplátce"],
       icon: "card",
       what: selfLine,
       todo: "[doplnit: je potřeba žádanka od lékaře, pokud si snímek hradíte sami?]",
