@@ -1,0 +1,265 @@
+---
+// Online booking for preventive breast exams – PROTOTYPE.
+// Five steps on one page: exam → conditions → date & time → patient details → done.
+// Free times are generated in the browser and nothing is sent anywhere yet;
+// the real booking API replaces `slotsFor()` and the submit handler.
+import Page from "../layouts/Page.astro";
+import Icon from "../components/Icon.astro";
+import { phones } from "../content/guides";
+import { clinic } from "../../../lib/content";
+import { u, tel } from "../../../lib/site";
+
+const callNumbers = [phones.breast.numbers[0], phones.other.numbers[0]];
+const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
+---
+<Page title="Objednejte se na preventivní vyšetření prsu" crumbs={[{ href: "/o-nas/mamocentrum", label: "Vyšetření prsu" }]} phone="breast">
+  <div class="wrap bk-wrap">
+    <p class="bk-proto" role="note"><Icon name="info" />Ukázka objednávkového formuláře – termíny jsou smyšlené a nic se neodesílá.</p>
+
+    <ol class="bk-steps" aria-label="Kroky objednání">
+      <li data-step-ind="1"><span>1</span>Vyšetření</li>
+      <li data-step-ind="2"><span>2</span>Podmínky</li>
+      <li data-step-ind="3"><span>3</span>Termín</li>
+      <li data-step-ind="4"><span>4</span>Údaje</li>
+    </ol>
+
+    <form class="bk" id="bk" novalidate>
+      <!-- 1 · exam -->
+      <section class="bk-step" data-step="1" aria-labelledby="bk1-h">
+        <h2 id="bk1-h" tabindex="-1">Vyberte vyšetření</h2>
+        <div class="callout callout-strong">
+          <Icon name="info" />
+          <p>Tento formulář není určen k objednání vyšetření v případě zdravotních potíží, v takovém případě je nutné se objednat telefonicky – {callNumbers.map((n, i) => <>{i > 0 && ", "}<a href={tel(n)}>{n}</a></>)}.</p>
+        </div>
+        <div class="bk-choices">
+          <button type="button" class="bk-choice" data-exam="mamo">
+            <span class="bk-choice-title">Mamograf</span>
+            <span class="bk-choice-sub">40 let a více</span>
+            <Icon name="arrow" />
+          </button>
+          <button type="button" class="bk-choice" data-exam="sono">
+            <span class="bk-choice-title">Ultrazvuk</span>
+            <span class="bk-choice-sub">SONO</span>
+            <Icon name="arrow" />
+          </button>
+        </div>
+      </section>
+
+      <!-- 2a · mammography conditions -->
+      <section class="bk-step" data-step="2" data-exam-only="mamo" aria-labelledby="bk2m-h" hidden>
+        <h2 id="bk2m-h" tabindex="-1">Mamograf – podmínky</h2>
+        <p>Na preventivní vyšetření může přijít každá žena od 40 let, a to při dodržení minimálního intervalu jednoho roku (tj. nejméně 365 dní) od předchozí mamografie.</p>
+        <p><strong>Ovšem pouze při splnění určitých podmínek Vám mamograf hradí zdravotní pojišťovna:</strong></p>
+        <ul class="bk-conds">
+          <li><Icon name="check" />Je Vám více než 45 let</li>
+          <li><Icon name="check" />Od Vašeho posledního preventivního mamografického vyšetření hrazeného zdravotní pojišťovnou uplynuly alespoň 2 roky (nejméně 730 dní) a zároveň od jakéhokoliv posledního mamografického vyšetření (např. provedeného jako samoplátce) uplynul více než 1 rok (nejméně 365 dní)</li>
+          <li><Icon name="check" />Máte žádanku od Vašeho gynekologa nebo praktického lékaře na preventivní (screeningovou) mamografii</li>
+          <li><Icon name="check" />Máte platné zdravotní pojištění</li>
+        </ul>
+        <p>V ostatních případech si žena vyšetření hradí sama dle <a href={u("/o-nas/mamocentrum#cenik")} target="_blank">platného ceníku</a>.</p>
+        <p class="muted">U mladších žen lze provést preventivní ultrazvukové vyšetření za úhradu.</p>
+        <label class="bk-ack"><input type="checkbox" data-ack /> <span>Informace jsem ČETLA a beru je na vědomí</span></label>
+        <div class="bk-actions">
+          <button type="button" class="arrow-link back" data-back><Icon name="back" />Zpět</button>
+          <button type="button" class="btn btn-primary" data-next disabled>Vybrat termín <Icon name="arrow" /></button>
+        </div>
+      </section>
+
+      <!-- 2b · ultrasound conditions -->
+      <section class="bk-step" data-step="2" data-exam-only="sono" aria-labelledby="bk2s-h" hidden>
+        <h2 id="bk2s-h" tabindex="-1">Ultrazvuk – podmínky</h2>
+        <div class="callout"><Icon name="info" /><p><strong>Preventivní vyšetření ultrazvukem Vám NENÍ HRAZENO zdravotní pojišťovnou!</strong></p></div>
+        <p>Vyšetření je nutné uhradit dle <a href={u("/o-nas/mamocentrum#cenik")} target="_blank">platného ceníku</a>.</p>
+        <label class="bk-ack"><input type="checkbox" data-ack /> <span>Beru na vědomí výše zmíněné informace</span></label>
+        <div class="bk-actions">
+          <button type="button" class="arrow-link back" data-back><Icon name="back" />Zpět</button>
+          <button type="button" class="btn btn-primary" data-next disabled>Vybrat termín <Icon name="arrow" /></button>
+        </div>
+      </section>
+
+      <!-- 3 · calendar -->
+      <section class="bk-step" data-step="3" aria-labelledby="bk3-h" hidden>
+        <h2 id="bk3-h" tabindex="-1">Objednáváte se na vyšetření <span data-exam-name="instr"></span></h2>
+        <p class="bk-place"><Icon name="pin" />Na pracoviště: {place}</p>
+        <div class="bk-cal">
+          <div class="bk-cal-head">
+            <button type="button" class="bk-nav" data-week="-1" aria-label="Předchozí týden"><Icon name="back" /></button>
+            <p class="bk-week" aria-live="polite"></p>
+            <button type="button" class="bk-nav" data-week="1" aria-label="Další týden"><Icon name="arrow" /></button>
+          </div>
+          <div class="bk-days" role="tablist" aria-label="Dny"></div>
+          <div class="bk-slots" aria-live="polite"></div>
+        </div>
+        <button type="button" class="arrow-link" data-first>Nejbližší volný termín <Icon name="arrow" /></button>
+        <div class="bk-actions">
+          <button type="button" class="arrow-link back" data-back><Icon name="back" />Zpět</button>
+        </div>
+      </section>
+
+      <!-- 4 · patient details -->
+      <section class="bk-step" data-step="4" aria-labelledby="bk4-h" hidden>
+        <div class="bk-summary">
+          <p class="bk-summary-label">Objednáváte se na</p>
+          <p class="bk-summary-what"><span data-exam-name="adj"></span> vyšetření, Denisovo nábřeží 4, Mediray s.r.o.</p>
+          <p class="bk-summary-when" data-when></p>
+          <button type="button" class="arrow-link" data-goto="3">Změnit termín</button>
+        </div>
+        <h2 id="bk4-h" tabindex="-1">Zadejte osobní údaje pacienta</h2>
+        <div class="bk-fields">
+          <label class="bk-field"><span>Příjmení *</span><input name="surname" autocomplete="family-name" required /></label>
+          <label class="bk-field"><span>Jméno *</span><input name="given" autocomplete="given-name" required /></label>
+          <label class="bk-field bk-short"><span>Titul</span><input name="title" autocomplete="honorific-prefix" /></label>
+          <label class="bk-field"><span>Email *</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="bk-field"><span>Telefon *</span>
+            <span class="bk-tel"><span aria-hidden="true">+420</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="tel-hint" /></span>
+            <small id="tel-hint">9 číslic, např. 777 123 456</small>
+          </label>
+          <label class="bk-field bk-wide"><span>Poznámka pro lékaře</span><textarea name="note" rows="3"></textarea></label>
+          <!-- Invisible bot trap instead of an image code (see report). -->
+          <label class="bk-hp" aria-hidden="true">Nevyplňujte<input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="bk-ack"><input type="checkbox" name="consent" required /> <span>Souhlasím s <a href="#" data-placeholder>podmínkami užívání služby a ochranou osobních údajů</a>. <em class="placeholder">[doplnit: dokument od kliniky]</em></span></label>
+        <p class="bk-errors" role="alert" hidden></p>
+        <div class="bk-actions">
+          <button type="button" class="arrow-link back" data-back><Icon name="back" />Zpět</button>
+          <button type="submit" class="btn btn-primary">Objednat <Icon name="calendar" /></button>
+        </div>
+        <p class="muted small">* Povinné položky</p>
+      </section>
+
+      <!-- 5 · done -->
+      <section class="bk-step bk-done" data-step="5" aria-labelledby="bk5-h" hidden>
+        <span class="bk-done-icon"><Icon name="check" /></span>
+        <h2 id="bk5-h" tabindex="-1">Děkujeme, jste objednána</h2>
+        <p class="bk-summary-what"><span data-exam-name="adj"></span> vyšetření, Denisovo nábřeží 4, Mediray s.r.o.</p>
+        <p class="bk-summary-when" data-when></p>
+        <p>Potvrzení jsme poslali na <strong data-email></strong>. <em class="placeholder">[prototyp: e-mail se zatím neodesílá]</em></p>
+        <p class="muted">Pokud nemůžete přijít, dejte nám prosím vědět na <a href={tel(phones.breast.numbers[0])}>{phones.breast.numbers[0]}</a>.</p>
+        <a class="btn btn-outline" href={u("/")}>Zpět na úvod</a>
+      </section>
+    </form>
+  </div>
+
+  <script define:vars={{ hours: clinic.hours }}>
+    // ---------- Prototype data: replace with the booking API ----------
+    // Slot length per exam (assumption until the clinic confirms).
+    const SLOT_MIN = { mamo: 15, sono: 20 };
+    const NAMES = { mamo: { instr: "mamografem", adj: "Mamografické" }, sono: { instr: "ultrazvukem", adj: "Ultrazvukové" } };
+    const DAYS = ["Neděle", "Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek", "Sobota"];
+    const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    const dkey = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    // Deterministic pseudo-random "taken" slots, so the calendar looks real and stable.
+    const taken = (exam, d, m) => { let h = 2166136261; for (const c of exam + dkey(d) + m) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 100 < 62; };
+    function slotsFor(exam, d) {
+      const wd = d.getDay(); if (wd === 0 || wd === 6) return [];
+      const h = hours[wd - 1]; if (!h) return [];
+      const out = [], step = SLOT_MIN[exam];
+      for (let m = toMin(h.from) + 15; m + step <= toMin(h.to) - 30; m += step) if (!taken(exam, d, m)) out.push(m);
+      return out;
+    }
+
+    // ---------- State & rendering ----------
+    const form = document.getElementById("bk");
+    const steps = [...form.querySelectorAll(".bk-step")];
+    const st = { step: 1, exam: null, day: null, time: null, week: 0 };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const firstDay = new Date(today); firstDay.setDate(today.getDate() + 1); // bookable from tomorrow
+    const monday = (offset) => { const d = new Date(firstDay); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + offset * 7); return d; };
+    const fmtDay = (d) => `${DAYS[d.getDay()]}, ${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`;
+
+    function show(step, push = true) {
+      st.step = step;
+      steps.forEach((s) => { s.hidden = Number(s.dataset.step) !== step || (s.dataset.examOnly && s.dataset.examOnly !== st.exam); });
+      document.querySelectorAll("[data-step-ind]").forEach((li) => {
+        const n = Number(li.dataset.stepInd);
+        li.toggleAttribute("data-done", n < step); li.toggleAttribute("data-current", n === step);
+        if (n === step) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("[data-exam-name]").forEach((el) => { if (st.exam) el.textContent = NAMES[st.exam][el.dataset.examName]; });
+      const when = st.day && st.time != null ? `${fmtDay(st.day)} v ${hhmm(st.time)}` : "";
+      document.querySelectorAll("[data-when]").forEach((el) => (el.textContent = when));
+      if (step === 3) renderCalendar();
+      if (push) history.pushState({ ...st, day: st.day?.toISOString() }, "", `#krok-${step}`);
+      const visible = steps.find((s) => !s.hidden);
+      visible?.querySelector("h2")?.focus({ preventScroll: true });
+      form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+
+    function renderCalendar() {
+      const start = monday(st.week);
+      const days = [...Array(5)].map((_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+      const end = days[4];
+      form.querySelector(".bk-week").textContent = `${start.getDate()}. ${start.getMonth() + 1}. – ${end.getDate()}. ${end.getMonth() + 1}. ${end.getFullYear()}`;
+      form.querySelector('[data-week="-1"]').disabled = st.week <= 0;
+      form.querySelector('[data-week="1"]').disabled = st.week >= 7;
+      if (!st.day || !days.some((d) => dkey(d) === dkey(st.day))) st.day = days.find((d) => d >= firstDay && slotsFor(st.exam, d).length) ?? null;
+      const daysEl = form.querySelector(".bk-days");
+      daysEl.innerHTML = "";
+      for (const d of days) {
+        const free = d >= firstDay ? slotsFor(st.exam, d).length : 0;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "bk-day"; b.setAttribute("role", "tab");
+        b.disabled = !free; b.setAttribute("aria-selected", String(st.day && dkey(d) === dkey(st.day)));
+        b.innerHTML = `<span>${DAYS[d.getDay()].slice(0, 2)}</span><b>${d.getDate()}.<span class="m"> ${d.getMonth() + 1}.</span></b><small>${free ? `${free} volných` : "obsazeno"}</small>`;
+        b.addEventListener("click", () => { st.day = d; st.time = null; renderCalendar(); });
+        daysEl.append(b);
+      }
+      const slotsEl = form.querySelector(".bk-slots");
+      slotsEl.innerHTML = "";
+      if (!st.day) { slotsEl.innerHTML = `<p class="muted">V tomto týdnu nejsou volné termíny.</p>`; return; }
+      const h = document.createElement("p"); h.className = "bk-slots-day"; h.textContent = fmtDay(st.day); slotsEl.append(h);
+      const grid = document.createElement("div"); grid.className = "bk-slot-grid"; slotsEl.append(grid);
+      for (const m of slotsFor(st.exam, st.day)) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "bk-slot"; b.textContent = hhmm(m);
+        b.setAttribute("aria-label", `${fmtDay(st.day)} v ${hhmm(m)}`);
+        b.addEventListener("click", () => { st.time = m; show(4); });
+        grid.append(b);
+      }
+    }
+
+    // ---------- Events ----------
+    form.querySelectorAll("[data-exam]").forEach((b) => b.addEventListener("click", () => {
+      st.exam = b.dataset.exam; st.day = null; st.time = null; st.week = 0;
+      form.querySelectorAll("[data-ack]").forEach((c) => { c.checked = false; c.closest(".bk-step").querySelector("[data-next]").disabled = true; });
+      show(2);
+    }));
+    form.querySelectorAll("[data-ack]").forEach((c) => c.addEventListener("change", () => { c.closest(".bk-step").querySelector("[data-next]").disabled = !c.checked; }));
+    form.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(3)));
+    form.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => history.back()));
+    form.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.goto))));
+    form.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { st.week += Number(b.dataset.week); st.day = null; renderCalendar(); }));
+    form.querySelector("[data-first]").addEventListener("click", () => {
+      for (let w = 0; w < 8; w++) { const s = monday(w); for (let i = 0; i < 5; i++) { const d = new Date(s); d.setDate(s.getDate() + i);
+        if (d >= firstDay && slotsFor(st.exam, d).length) { st.week = w; st.day = d; renderCalendar(); form.querySelector(".bk-slot")?.focus(); return; } } }
+    });
+    form.querySelector("[data-placeholder]").addEventListener("click", (e) => e.preventDefault());
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(form), errs = [];
+      const phone = String(f.get("phone") || "").replace(/[\s-]/g, "").replace(/^(\+|00)420/, "");
+      if (!String(f.get("surname")).trim()) errs.push("Vyplňte příjmení.");
+      if (!String(f.get("given")).trim()) errs.push("Vyplňte jméno.");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.get("email")).trim())) errs.push("Zadejte platný e-mail.");
+      if (!/^\d{9}$/.test(phone)) errs.push("Telefon musí mít 9 číslic.");
+      if (!f.get("consent")) errs.push("Potvrďte souhlas s podmínkami.");
+      if (f.get("website")) return; // bot
+      const box = form.querySelector(".bk-errors");
+      box.hidden = !errs.length; box.innerHTML = errs.map((x) => `<span>${x}</span>`).join("");
+      form.querySelectorAll("input[required]").forEach((i) => i.setAttribute("aria-invalid", String(
+        (i.name === "phone" && !/^\d{9}$/.test(phone)) || (i.type === "checkbox" ? !i.checked : !i.value.trim()))));
+      if (errs.length) { box.focus?.(); return; }
+      form.querySelector("[data-email]").textContent = String(f.get("email")).trim();
+      show(5);
+    });
+
+    addEventListener("popstate", (e) => {
+      const s = e.state; if (!s) { show(1, false); return; }
+      Object.assign(st, s, { day: s.day ? new Date(s.day) : null });
+      show(s.step, false);
+    });
+    history.replaceState({ ...st }, "", location.pathname + location.search);
+  </script>
+</Page>

@@ -1,0 +1,14 @@
+---
+// Extra pages a theme adds beyond the shared routes: every
+// src/themes/<THEME>/extra/<slug>.astro becomes /<slug> in that theme's build.
+export async function getStaticPaths() {
+  const views = import.meta.glob("../themes/*/extra/*.astro");
+  const prefix = `../themes/${import.meta.env.THEME}/extra/`;
+  return Object.keys(views)
+    .filter((k) => k.startsWith(prefix))
+    .map((k) => ({ params: { extra: k.slice(prefix.length, -".astro".length) }, props: { key: k } }));
+}
+const views = import.meta.glob("../themes/*/extra/*.astro");
+const View = ((await views[Astro.props.key]()) as { default: any }).default;
+---
+<View />

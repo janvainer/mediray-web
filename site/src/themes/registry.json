@@ -25,6 +25,13 @@
       "name": "Průvodce",
       "base": "/navrh/pruvodce/",
       "about": "Web uspořádaný podle toho, co pacient potřebuje: na úvodu si vybere vyšetření a hned vidí správné telefonní číslo. Stránky vyšetření fungují jako průvodce – pro koho, ceník, jak vyšetření probíhá. Texty jsou místy upravené."
+    },
+    {
+      "id": "objednani",
+      "tier": 3,
+      "name": "Průvodce + objednání",
+      "base": "/navrh/objednani/",
+      "about": "Průvodce doplněný o online objednávání na preventivní vyšetření prsu (mamograf, ultrazvuk) v pěti krocích. Prototyp: termíny jsou smyšlené a nic se neodesílá."
     }
   ]
 }

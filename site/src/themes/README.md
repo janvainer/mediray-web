@@ -7,6 +7,9 @@ built under `/navrh/<id>/` and listed in `registry.json`.
 
 ## A theme must provide these views
 
+A theme may also add pages of its own: `extra/<slug>.astro` becomes `/<slug>`
+(e.g. `objednani/extra/objednat.astro` → `/objednat`).
+
 | File | Route(s) | Props |
 |---|---|---|
 | `Home.astro` | `/` | – |

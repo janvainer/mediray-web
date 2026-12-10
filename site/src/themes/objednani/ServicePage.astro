@@ -1,0 +1,197 @@
+---
+// Service pages as patient guides. Slugs: mamocentrum | ultrazvuk | rentgen.
+import Page from "./layouts/Page.astro";
+import Icon from "./components/Icon.astro";
+import BookingBox from "./components/BookingBox.astro";
+import PhoneLinks from "./components/PhoneLinks.astro";
+import Hours from "./components/Hours.astro";
+import { mamo, usg, rtg, phones } from "./content/guides";
+import { clinic } from "../../lib/content";
+import { u } from "../../lib/site";
+
+const { slug } = Astro.props as { slug: string };
+const crumbs = [{ href: "/o-nas", label: "O nás" }];
+const g = slug === "mamocentrum" ? mamo : slug === "ultrazvuk" ? usg : rtg;
+const heroImg = slug === "mamocentrum" ? "/images/galerie-07.jpg" : slug === "ultrazvuk" ? "/images/galerie-10.jpg" : "/images/galerie-04.jpg";
+const kind = slug === "mamocentrum" ? "breast" : "other";
+const toc =
+  slug === "mamocentrum"
+    ? [["pro-koho", "Pro koho a co potřebujete"], ["cenik", "Ceník"], ["prubeh", "Jak vyšetření probíhá"], ["dalsi", "Další vyšetření"], ["objednani", "Objednání"]]
+    : slug === "ultrazvuk"
+      ? [["vysetreni", "Co vyšetřujeme"], ["pred", "Než přijdete"], ["cenik", "Ceník"], ["objednani", "Objednání"]]
+      : [["snimky", "Co děláme"], ["pred", "Než přijdete"], ["doba", "Provozní doba"], ["objednani", "Objednání"]];
+---
+<Page title={g.title} eyebrow={g.eyebrow} lead={g.intro} crumbs={crumbs} phone={kind} description={g.intro}>
+  <div slot="hero" class="hero-call">
+    <span class="label">Objednání – {phones[kind].title.toLowerCase()}</span>
+    <PhoneLinks kind={kind} />
+  </div>
+  <div slot="hero-side" class="hero-photo"><img src={u(heroImg)} alt="" width="640" height="480" /></div>
+
+  <div class="wrap guide">
+    <nav class="toc" aria-label="Na této stránce">
+      <p class="toc-title">Na této stránce</p>
+      <ol>{toc.map(([id, label], i) => <li><a href={`#${id}`}><span>{i + 1}</span>{label}</a></li>)}</ol>
+    </nav>
+
+    <div class="guide-main">
+      {slug === "mamocentrum" && (
+        <>
+          <section class="g-section" id="pro-koho" aria-labelledby="pro-koho-h">
+            <h2 id="pro-koho-h">Pro koho je vyšetření a co potřebujete</h2>
+            <p>{mamo.screeningNote}</p>
+            <ul class="audience">
+              {mamo.audiences.map((a) => (
+                <li class={`aud aud-${a.kind}`}>
+                  <h3>{a.who}</h3>
+                  <p class="aud-what">{a.what}</p>
+                  <p class="aud-pay"><span class="tag">{a.pay}</span></p>
+                  {a.need && <p class="aud-need"><Icon name="doc" />{a.need}</p>}
+                </li>
+              ))}
+            </ul>
+            <div class="callout callout-strong">
+              <Icon name="info" />
+              <div>
+                <p><strong>{mamo.youngNote}</strong></p>
+                <p>{mamo.menNote}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="g-section" id="cenik" aria-labelledby="cenik-h">
+            <h2 id="cenik-h">Ceník pro samoplátkyně</h2>
+            <p>Pokud si vyšetření hradíte sama, nepotřebujete žádanku od lékaře.</p>
+            <table class="prices">
+              <caption class="visually-hidden">Aktuální ceník vyšetření prsu</caption>
+              <thead><tr><th scope="col">Vyšetření</th><th scope="col">Cena</th></tr></thead>
+              <tbody>
+                {mamo.prices.map((p) => <tr><th scope="row">{p.item}</th><td>{p.price}</td></tr>)}
+              </tbody>
+            </table>
+            <p class="small muted">{mamo.priceNote} <a href={u("/aktualne")}>Podrobnosti v aktualitách</a>.</p>
+          </section>
+
+          <section class="g-section" id="prubeh" aria-labelledby="prubeh-h">
+            <h2 id="prubeh-h">Jak screeningové vyšetření probíhá</h2>
+            <ol class="steps">
+              {mamo.steps.map((s, i) => (
+                <li>
+                  <span class="step-num" aria-hidden="true">{i + 1}</span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    {s.link && <a class="arrow-link" href={u(s.link.href)}>{s.link.label} <Icon name="arrow" /></a>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p class="duration"><Icon name="clock" />{mamo.duration}</p>
+          </section>
+
+          <section class="g-section" id="dalsi" aria-labelledby="dalsi-h">
+            <h2 id="dalsi-h">Další vyšetření, která provádíme</h2>
+            <p>Kromě běžné mamografie (diagnostické i screeningové) a ultrazvuku prsu děláme i specializovaná vyšetření.</p>
+            <div class="accordion">
+              {mamo.more.map((m) => (
+                <details>
+                  <summary><span>{m.title}</span><span class="acc-icon" aria-hidden="true"></span></summary>
+                  <div class="acc-body">{m.body.map((b) => <p>{b}</p>)}</div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section class="g-section" aria-labelledby="kvalita-h">
+            <h2 id="kvalita-h">Kvalita a samovyšetření</h2>
+            <ul class="ticks ticks-lg">{mamo.quality.map((q) => <li><Icon name="check" />{q}</li>)}</ul>
+            <div class="callout">
+              <Icon name="info" />
+              <div>
+                <p><strong>Důležitou součástí prevence rakoviny prsu je samovyšetřování.</strong> {mamo.selfExam}</p>
+                <p><a href="http://www.mamo.cz/index.php?pg=pro-verejnost--rakovina-prsu--samovysetreni-prsu">Jak na samovyšetření (včetně videa) na mamo.cz</a></p>
+                <p>Mnoho dalších užitečných informací najdete na <a href="http://www.mamo.cz">www.mamo.cz</a>, kde funguje non-stop i online prsní poradna. Více o <a href="http://www.mamo.cz/index.php?pg=mamograficky-screening--ceska-republika">mamografickém screeningu</a>.</p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {slug === "ultrazvuk" && (
+        <>
+          <section class="g-section" id="vysetreni" aria-labelledby="vysetreni-h">
+            <h2 id="vysetreni-h">Co vyšetřujeme</h2>
+            <div class="usg-groups">
+              {usg.groups.map((gr) => (
+                <div class="usg-group">
+                  <h3>{gr.title}</h3>
+                  <ul class="ticks">{gr.items.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            <div class="callout callout-link">
+              <Icon name="info" />
+              <div>
+                <p><strong>Jdete na ultrazvuk prsu?</strong> {usg.breastNote}</p>
+                <p class="callout-actions">
+                  <a class="arrow-link" href={u("/o-nas/mamocentrum")}>Průvodce vyšetřením prsu <Icon name="arrow" /></a>
+                </p>
+                <PhoneLinks kind="breast" />
+              </div>
+            </div>
+          </section>
+          <section class="g-section" id="pred" aria-labelledby="pred-h">
+            <h2 id="pred-h">Než přijdete</h2>
+            <ul class="checklist">
+              <li><Icon name="calendar" /><div><strong>Objednejte se</strong><p>Na všechna vyšetření je třeba se objednat.</p></div></li>
+              <li><Icon name="card" /><div><strong>Pojištění</strong><p>Jsme smluvní zařízení pojišťoven {clinic.insurers.join(", ")}. Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu.</p></div></li>
+              <li><Icon name="doc" /><div><strong>Žádanka a příprava</strong><p class="placeholder">[doplnit: je potřeba žádanka od lékaře? Jak se připravit, např. na vyšetření břicha?]</p></div></li>
+            </ul>
+          </section>
+          <section class="g-section" id="cenik" aria-labelledby="cenik-h">
+            <h2 id="cenik-h">Ceník pro samoplátce</h2>
+            <p>Všechna vyšetření nabízíme také samoplátcům.</p>
+            <p class="placeholder">[doplnit: ceník ultrazvukových vyšetření pro samoplátce]</p>
+          </section>
+        </>
+      )}
+
+      {slug === "rentgen" && (
+        <>
+          <section class="g-section" id="snimky" aria-labelledby="snimky-h">
+            <h2 id="snimky-h">Co děláme</h2>
+            <div class="kinds">
+              {rtg.kinds.map((k) => (
+                <article class="kind">
+                  <img src={u(k.image)} alt="" loading="lazy" />
+                  <div>
+                    <h3>{k.title}</h3>
+                    <p>{k.text}</p>
+                    <p class="small muted">{k.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+          <section class="g-section" id="pred" aria-labelledby="pred-h">
+            <h2 id="pred-h">Než přijdete</h2>
+            <ul class="checklist">
+              <li><Icon name="calendar" /><div><strong>Objednejte se</strong><p>Na všechna vyšetření je třeba se objednat.</p></div></li>
+              <li><Icon name="card" /><div><strong>Pojištění</strong><p>Jsme smluvní zařízení pojišťoven {clinic.insurers.join(", ")}. Akutní vyšetření poskytujeme všem bez ohledu na pojišťovnu; všechna vyšetření nabízíme i samoplátcům.</p></div></li>
+              <li><Icon name="doc" /><div><strong>Žádanka a ceník</strong><p class="placeholder">[doplnit: je potřeba žádanka? Ceník snímků pro samoplátce]</p></div></li>
+            </ul>
+          </section>
+          <section class="g-section" id="doba" aria-labelledby="doba-h">
+            <h2 id="doba-h">Provozní doba</h2>
+            <div class="hours-card">
+              <Hours />
+              <p class="small muted">{clinic.hoursNotes[1]}</p>
+            </div>
+          </section>
+        </>
+      )}
+
+      <BookingBox kind={kind} id="objednani" />
+    </div>
+  </div>
+</Page>
