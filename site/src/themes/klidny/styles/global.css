@@ -922,3 +922,16 @@ html:has(.jump) { scroll-padding-top: calc(var(--header-h) + var(--jump-h)); }
 .acc-specs dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
 .acc-specs > div:first-child dd { font-weight: 600; color: var(--navy); }
 @media (max-width: 560px) { .acc-specs > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+
+/* audience cards: labelled rows (Vyšetření / Co potřebujete / Úhrada) */
+.aud h3 { margin-bottom: .9rem; }
+.aud-rows { margin: 0; display: grid; flex: 1; align-content: start; }
+.aud-rows > div { padding: .65rem 0; border-top: 1px solid rgb(10 37 64 / .1); }
+.aud-rows > div:first-child { border-top: 0; padding-top: 0; }
+.aud-rows dt { font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: .2rem; }
+.aud-rows dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.aud-rows dd .placeholder { display: block; margin-top: .35rem; font-size: .92rem; }
+.aud-rows dd:has(> .placeholder:only-child) .placeholder { margin-top: 0; }
+.aud-rows .badge { margin: 0; }
+.aud-rows > div:last-child { padding-bottom: 0; }
+.aud-wide .aud-rows { max-width: 34rem; }

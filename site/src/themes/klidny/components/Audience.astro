@@ -13,10 +13,13 @@ const payIcon: Record<string, string> = { zp: "shield", self: "card", mixed: "ca
     <li class:list={["aud", `aud-${a.kind}`, { "aud-wide": a.wide }]}>
       <span class="aud-fig" aria-hidden="true">{a.fig ? a.fig : <Icon name={a.icon ?? "steth"} />}</span>
       <h3>{a.who}</h3>
-      <p class="aud-what">{a.what}</p>
-      {a.need && <p class="aud-need">{a.need}</p>}
-      {a.todo && <p class="aud-need placeholder">{a.todo}</p>}
-      <p class="badge"><Icon name={payIcon[a.kind]} />{a.pay}</p>
+      <dl class="aud-rows">
+        <div><dt>Vyšetření</dt><dd>{a.what}</dd></div>
+        {(a.need || a.todo) && (
+          <div><dt>Co potřebujete</dt><dd>{a.need}{a.todo && <span class="placeholder">{a.todo}</span>}</dd></div>
+        )}
+        <div><dt>Úhrada</dt><dd><span class="badge"><Icon name={payIcon[a.kind]} />{a.pay}</span></dd></div>
+      </dl>
     </li>
   ))}
 </ul>
