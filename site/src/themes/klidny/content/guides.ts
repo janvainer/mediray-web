@@ -361,8 +361,8 @@ export const rtg = {
       image: "/images/pausch-covator-orez.jpg",
       specs: [
         ["Pro koho", "pacienty specialistů a praktických lékařů z budovy polikliniky i mimo ni"],
-        ["Přístroj", "PAUSCH Medical COVATOR, od února 2018"],
-        ["Detektor", "digitální Canon CXDI-402C Wireless, od prosince 2021"],
+        ["Přístroj", "PAUSCH Medical COVATOR"],
+        ["Detektor", "digitální Canon CXDI-402C Wireless"],
         ["Elevační stůl", "snímkujeme i pacienty s hmotností až 295 kg"],
       ] as [string, string][],
       detail:
