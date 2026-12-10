@@ -99,7 +99,6 @@ const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
     {slug === "ultrazvuk" && (
       <>
         <Band id="pro-koho" title="Pro koho je vyšetření a co potřebujete">
-          <p slot="intro">{usg.insurersLine}</p>
           <Audience items={usg.audiences} />
         </Band>
 
@@ -117,12 +116,12 @@ const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
         </Band>
 
         <Band id="vysetreni" title="Co vyšetřujeme">
-          <div class="groups">
+          <div class="accordion">
             {usg.groups.map((gr) => (
-              <div class="group">
-                <h3>{gr.title}</h3>
-                <ul class="bullets">{gr.items.map((t) => <li>{t}</li>)}</ul>
-              </div>
+              <details>
+                <summary><span>{gr.title}</span><span class="acc-icon" aria-hidden="true"></span></summary>
+                <div class="acc-body"><ul class="bullets">{gr.items.map((t) => <li>{t}</li>)}</ul></div>
+              </details>
             ))}
           </div>
           <div class="aside-note">

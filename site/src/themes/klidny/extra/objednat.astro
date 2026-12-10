@@ -30,9 +30,8 @@ const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
     <form class="bk" id="bk" novalidate>
       <!-- 1 · exam -->
       <section class="bk-step" data-step="1" aria-labelledby="bk1-h">
-        <div class="bk-stop" role="note" aria-labelledby="bk-stop-text">
-          <span class="bk-stop-icon" aria-hidden="true"><Icon name="alert" /></span>
-          <p id="bk-stop-text" class="bk-stop-text">Tento formulář není určen k objednání vyšetření v případě zdravotních potíží, v takovém případě je nutné se objednat telefonicky – {callLines.map((c, i) => <>{i > 0 && ", "}<span class="nowrap">{c.n}</span></>)}.</p>
+        <div class="bk-stop" role="note">
+          <p class="bk-stop-text"><span class="bk-stop-icon" aria-hidden="true"><Icon name="alert" /></span>Tento formulář <strong>není určen k objednání vyšetření v případě zdravotních potíží</strong>, v takovém případě je nutné se objednat telefonicky:</p>
           <ul class="bk-stop-calls">
             {callLines.map((c) => (
               <li><a class="bk-call" href={tel(c.n)}><Icon name="phone" /><span><b>{c.n}</b><small>{c.label}</small></span></a></li>
@@ -58,9 +57,9 @@ const place = "Mediray s.r.o., Denisovo nábřeží 4, Plzeň";
       <section class="bk-step" data-step="2" data-exam-only="mamo" aria-labelledby="bk2m-h" hidden>
         <h2 id="bk2m-h" tabindex="-1">Mamograf – podmínky</h2>
         <p>Na preventivní vyšetření může přijít každá žena <strong>od 40 let</strong>, a to při dodržení minimálního intervalu jednoho roku (tj. <strong>nejméně 365 dní</strong>) od předchozí mamografie.</p>
-        <p><strong>Ovšem pouze při splnění určitých podmínek Vám mamograf hradí zdravotní pojišťovna:</strong></p>
+        <p class="bk-lead">Ovšem pouze při splnění určitých podmínek Vám mamograf hradí zdravotní pojišťovna:</p>
         <ul class="bk-conds">
-          <li><Icon name="check" /><span><strong>Je Vám více než 45 let</strong></span></li>
+          <li><Icon name="check" /><span>Je Vám <strong>více než 45 let</strong></span></li>
           <li><Icon name="check" /><span>Od Vašeho posledního preventivního mamografického vyšetření hrazeného zdravotní pojišťovnou uplynuly <strong>alespoň 2 roky (nejméně 730 dní)</strong> a zároveň od jakéhokoliv posledního mamografického vyšetření (např. provedeného jako samoplátce) uplynul <strong>více než 1 rok (nejméně 365 dní)</strong></span></li>
           <li><Icon name="check" /><span>Máte <strong>žádanku od Vašeho gynekologa nebo praktického lékaře</strong> na preventivní (screeningovou) mamografii</span></li>
           <li><Icon name="check" /><span>Máte <strong>platné zdravotní pojištění</strong></span></li>
