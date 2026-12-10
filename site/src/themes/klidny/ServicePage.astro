@@ -160,8 +160,8 @@ const durationFig = mamo.duration.match(/(\d+–\d+)\s*minut/)?.[1];
               <details>
                 <summary><span>{k.title}</span><span class="acc-icon" aria-hidden="true"></span></summary>
                 <div class="acc-body acc-media">
-                  <img src={u(k.image)} alt="" />
-                  <div><p>{k.text}</p><p>{k.detail}</p></div>
+                  <figure class:list={["acc-fig", { "acc-fig-photo": k.image.includes("pausch") }]}><img src={u(k.image)} alt="" /></figure>
+                  <div class="acc-copy"><p class="acc-lead">{k.text}</p><p class="acc-detail">{k.detail}</p></div>
                 </div>
               </details>
             ))}
